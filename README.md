@@ -73,3 +73,9 @@ Production deployments are automated via `.github/workflows/deploy.yml`:
 3. Syncs `dist/` (including `dist/llms.txt`) to `/var/www/koon-os/` on the VDS (`87.121.104.87`, user `runner`) over SSH + `rsync -avz` using `secrets.DEPLOY_SSH_KEY` (with fallback to `secrets.VDS_SSH_KEY`).
 4. Preserves server-managed files by excluding `robots.txt`, `sitemap.xml`, `downloads/`, `manifest.json`, `*.iso`, and `*.sha256*` (without `--delete`).
 5. Verifies live delivery of `https://koon-os.duckdns.org/llms.txt` with `curl`.
+
+## License
+
+Copyright (C) 2026 Egehan Şımarık
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](./LICENSE) file for the full license text.
