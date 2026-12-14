@@ -1,0 +1,58 @@
+name: Deploy Koon OS Web
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-koon-os-web
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy dist to VDS via rsync
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "Error: DEPLOY_SSH_KEY secret is not set." >&2
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H 87.121.104.87 >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          rsync -avz \
+            -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            --exclude='robots.txt' \
+            --exclude='sitemap.xml' \
+            --exclude='downloads/' \
+            --exclude='manifest.json' \
+            --exclude='*.iso' \
+            --exclude='*.sha256*' \
+            dist/ runner@87.121.104.87:/var/www/koon-os/
+
+      - name: Verify live llms.txt
+        run: |
+          curl -fsSI https://koon-os.duckdns.org/llms.txt
+          curl -fsS https://koon-os.duckdns.org/llms.txt | head -n 5
