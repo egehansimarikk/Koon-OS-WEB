@@ -30,29 +30,61 @@ jobs:
 
       - name: Deploy dist to VDS via rsync
         env:
-          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          VDS_HOST: 87.121.104.87
+          VDS_USER: runner
+          VDS_DIR: /var/www/koon-os/
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY || secrets.VDS_SSH_KEY }}
         run: |
           if [ -z "$DEPLOY_KEY" ]; then
-            echo "Error: DEPLOY_SSH_KEY secret is not set." >&2
+            echo "::error::Neither DEPLOY_SSH_KEY nor VDS_SSH_KEY secret is set." >&2
             exit 1
           fi
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H 87.121.104.87 >> ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
+
+          install -m 700 -d "$HOME/.ssh"
+          install -m 600 /dev/null "$HOME/.ssh/id_ed25519"
+          trap 'rm -f "$HOME/.ssh/id_ed25519"' EXIT
+
+          cat << 'EOF' | tr -d '\r' > "$HOME/.ssh/id_ed25519"
+          ${{ secrets.DEPLOY_SSH_KEY || secrets.VDS_SSH_KEY }}
+          EOF
+          chmod 600 "$HOME/.ssh/id_ed25519"
+
+          if ! ssh-keygen -l -f "$HOME/.ssh/id_ed25519"; then
+            echo "::error::Failed to parse SSH private key (check DEPLOY_SSH_KEY format / OpenSSH headers)." >&2
+            exit 1
+          fi
+
+          if ! ssh-keyscan -T 15 -H "$VDS_HOST" >> "$HOME/.ssh/known_hosts" || [ ! -s "$HOME/.ssh/known_hosts" ]; then
+            echo "::error::ssh-keyscan failed to retrieve host key from $VDS_HOST:22." >&2
+            exit 1
+          fi
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          SSH_OPTS=(
+            -v
+            -i "$HOME/.ssh/id_ed25519"
+            -o BatchMode=yes
+            -o IdentitiesOnly=yes
+            -o StrictHostKeyChecking=yes
+            -o ConnectTimeout=15
+            -o ServerAliveInterval=30
+            -o ServerAliveCountMax=3
+          )
+
+          echo "Testing SSH connectivity and target directory permissions..."
+          ssh "${SSH_OPTS[@]}" "$VDS_USER@$VDS_HOST" "whoami && ls -ld '$VDS_DIR'"
+
           rsync -avz \
-            -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            -e "ssh ${SSH_OPTS[*]}" \
             --exclude='robots.txt' \
             --exclude='sitemap.xml' \
             --exclude='downloads/' \
             --exclude='manifest.json' \
             --exclude='*.iso' \
             --exclude='*.sha256*' \
-            dist/ runner@87.121.104.87:/var/www/koon-os/
+            dist/ "$VDS_USER@$VDS_HOST:$VDS_DIR"
 
       - name: Verify live llms.txt
         run: |
-          curl -fsSI https://koon-os.duckdns.org/llms.txt
-          curl -fsS https://koon-os.duckdns.org/llms.txt | head -n 5
+          curl -fsSI --connect-timeout 15 --max-time 30 https://koon-os.duckdns.org/llms.txt
+          curl -fsS --connect-timeout 15 --max-time 30 https://koon-os.duckdns.org/llms.txt | head -n 5
