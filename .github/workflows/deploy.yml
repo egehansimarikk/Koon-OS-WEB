@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, koon-web]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,61 +28,17 @@ jobs:
           npm ci
           npm run build
 
-      - name: Deploy dist to VDS via rsync
-        env:
-          VDS_HOST: 87.121.104.87
-          VDS_USER: runner
-          VDS_DIR: /var/www/koon-os/
-          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY || secrets.VDS_SSH_KEY }}
+      - name: Sync dist to VDS web root
         run: |
-          if [ -z "$DEPLOY_KEY" ]; then
-            echo "::error::Neither DEPLOY_SSH_KEY nor VDS_SSH_KEY secret is set." >&2
-            exit 1
-          fi
-
-          install -m 700 -d "$HOME/.ssh"
-          install -m 600 /dev/null "$HOME/.ssh/id_ed25519"
-          trap 'rm -f "$HOME/.ssh/id_ed25519"' EXIT
-
-          cat << 'EOF' | tr -d '\r' > "$HOME/.ssh/id_ed25519"
-          ${{ secrets.DEPLOY_SSH_KEY || secrets.VDS_SSH_KEY }}
-          EOF
-          chmod 600 "$HOME/.ssh/id_ed25519"
-
-          if ! ssh-keygen -l -f "$HOME/.ssh/id_ed25519"; then
-            echo "::error::Failed to parse SSH private key (check DEPLOY_SSH_KEY format / OpenSSH headers)." >&2
-            exit 1
-          fi
-
-          if ! ssh-keyscan -T 15 -H "$VDS_HOST" >> "$HOME/.ssh/known_hosts" || [ ! -s "$HOME/.ssh/known_hosts" ]; then
-            echo "::error::ssh-keyscan failed to retrieve host key from $VDS_HOST:22." >&2
-            exit 1
-          fi
-          chmod 600 "$HOME/.ssh/known_hosts"
-
-          SSH_OPTS=(
-            -v
-            -i "$HOME/.ssh/id_ed25519"
-            -o BatchMode=yes
-            -o IdentitiesOnly=yes
-            -o StrictHostKeyChecking=yes
-            -o ConnectTimeout=15
-            -o ServerAliveInterval=30
-            -o ServerAliveCountMax=3
-          )
-
-          echo "Testing SSH connectivity and target directory permissions..."
-          ssh "${SSH_OPTS[@]}" "$VDS_USER@$VDS_HOST" "whoami && ls -ld '$VDS_DIR'"
-
-          rsync -avz \
-            -e "ssh ${SSH_OPTS[*]}" \
+          rsync -av --delete \
             --exclude='robots.txt' \
             --exclude='sitemap.xml' \
             --exclude='downloads/' \
             --exclude='manifest.json' \
             --exclude='*.iso' \
             --exclude='*.sha256*' \
-            dist/ "$VDS_USER@$VDS_HOST:$VDS_DIR"
+            dist/ /var/www/koon-os/
+          test -s /var/www/koon-os/llms.txt
 
       - name: Verify live llms.txt
         run: |
