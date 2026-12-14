@@ -44,6 +44,16 @@ export interface Translations {
       updates: string;
       iso: string;
     };
+    specStrip: {
+      baseLabel: string;
+      baseDetail: string;
+      kernelLabel: string;
+      kernelDetail: string;
+      audioLabel: string;
+      audioDetail: string;
+      securityLabel: string;
+      securityDetail: string;
+    };
     preview: {
       terminalTab: string;
       desktopTab: string;
@@ -81,6 +91,15 @@ export interface Translations {
       rollbackSlot: string;
       verifiedLabel: string;
       instantLabel: string;
+      stackLayers: {
+        desktopTitle: string;
+        desktopMeta: string;
+        kernelTitle: string;
+        kernelMeta: string;
+        baseTitle: string;
+        baseMeta: string;
+        rollbackBadge: string;
+      };
     };
     koonHub: {
       badge: string;
@@ -99,10 +118,12 @@ export interface Translations {
       title: string;
       description: string;
       copied: string;
+      terminalTitle: string;
       commands: Array<{
         cmd: string;
         desc: string;
       }>;
+      outputs: Record<string, string[]>;
     };
     hardware: {
       badge: string;
@@ -123,6 +144,8 @@ export interface Translations {
       audioTitle: string;
       audioDescription: string;
       audioChips: string[];
+      dspCurveLabel: string;
+      dspLatencyLabel: string;
     };
   };
   download: {
@@ -143,6 +166,15 @@ export interface Translations {
     shaLabel: string;
     shaPending: string;
     imageLabel: string;
+    releasePrefix: string;
+    copyOci: string;
+    copiedOci: string;
+    copyShort: string;
+    copiedCmd: string;
+    featuredSubtitle: string;
+    verificationToggleShow: string;
+    verificationToggleHide: string;
+    bootcSwitchLabel: string;
     guideTitle: string;
     guideSubtitle: string;
     guideEditionPrompt: string;
@@ -230,6 +262,16 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         base: 'Fedora 45 bootc',
         updates: 'Kōon Hub GUI',
         iso: 'Single Direct ISO',
+      },
+      specStrip: {
+        baseLabel: 'Fedora 45 bootc',
+        baseDetail: 'Immutable OCI Core',
+        kernelLabel: '6.13 Kōon Kernel',
+        kernelDetail: 'BORE · 1000Hz · NTSYNC',
+        audioLabel: 'PipeWire · Kōon DSP',
+        audioDetail: '48 kHz · 44.1–192 kHz',
+        securityLabel: 'MOK Secure Boot',
+        securityDetail: 'Signed Kernel & Modules',
       },
       preview: {
         terminalTab: 'Terminal (bootc / ujust)',
@@ -357,6 +399,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         rollbackSlot: 'Rollback Deployment',
         verifiedLabel: 'Signed OCI',
         instantLabel: 'ujust koon-rollback',
+        stackLayers: {
+          desktopTitle: 'Desktop Layer',
+          desktopMeta: 'KDE · Kōon Shell · GNOME · COSMIC',
+          kernelTitle: 'Kōon Kernel',
+          kernelMeta: '6.13 · BORE · 1000Hz · NTSYNC',
+          baseTitle: 'Fedora 45 Base',
+          baseMeta: 'Signed Read-Only OCI Root',
+          rollbackBadge: 'Instant Rollback',
+        },
       },
       koonHub: {
         badge: 'GUI-First · All 4 Editions',
@@ -377,6 +428,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         description:
           'Prefer the terminal? Run curated single-command recipes for updates, Secure Boot (password: koonos), PipeWire audio, NVIDIA/GPU setup, gaming, and dev toolboxes.',
         copied: 'Copied',
+        terminalTitle: 'Interactive Recipe Preview',
         commands: [
           {
             cmd: 'ujust koon-update',
@@ -403,6 +455,38 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             desc: 'Provision Rust, .NET/C# & Node.js Distrobox environment',
           },
         ],
+        outputs: {
+          'ujust koon-update': [
+            'Pulling OCI deltas from ghcr.io/egehansimarikk/koon-os-kde:latest',
+            'Verifying ostree commit signature & layered kernel 6.13...',
+            'Staged deployment slot #0 — previous slot preserved for ujust koon-rollback.',
+          ],
+          'ujust koon-secureboot': [
+            'Staging Kōon OS MOK certificate (/etc/pki/akmods/certs/koon-os.der)...',
+            'mokutil --import queued for next reboot.',
+            'Enter enrollment password "koonos" in the blue MokManager prompt.',
+          ],
+          'ujust setup-audio': [
+            'Applying PipeWire 48 kHz default + dynamic 44.1–192 kHz clock rates...',
+            'Configuring Kōon DSP low-latency quantum (256 / 512 buffer toggle).',
+            'Restarting user PipeWire & WirePlumber services... OK.',
+          ],
+          'ujust setup-gaming': [
+            'Installing Steam, Heroic Games Launcher, MangoHud & ProtonUp-Qt...',
+            'Enabling NTSYNC kernel support & gamemode optimizations.',
+            'Gaming stack ready across all Wayland sessions.',
+          ],
+          'ujust setup-gpu': [
+            'Detecting GPU hardware (NVIDIA GTX 16 / RTX 20–50 / AMD / Intel)...',
+            'Enabling signed NVIDIA open kernel modules & Vulkan ICDs.',
+            'Reboot required to activate updated initramfs & kargs.',
+          ],
+          'ujust koon-dev': [
+            'Creating koon-dev Distrobox container with rootless Podman...',
+            'Provisioning Rustup toolchain, .NET SDK (C#) & Node.js LTS.',
+            'Exporting IDE & CLI shims to host PATH... Done.',
+          ],
+        },
       },
       hardware: {
         badge: 'Hardware Matrix',
@@ -442,7 +526,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           'Wooting, ATK & FGG Mice/Keyboards',
           'Widevine Toggle in Kōon Hub',
         ],
-        audioBadge: 'PipeWire Pro Audio',
+        audioBadge: 'PipeWire · Kōon DSP',
         audioTitle: 'Low-Latency Dynamic Sample-Rate Audio',
         audioDescription:
           'Tuned with ujust setup-audio and ujust koon-audio-eq: 48 kHz studio default with automatic dynamic switching across 44.1–192 kHz and an instant 256 / 512 sample buffer toggle.',
@@ -451,6 +535,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           'Dynamic 44.1–192 kHz',
           '256 / 512 Buffer Toggle',
         ],
+        dspCurveLabel: 'Kōon DSP · Parametric EQ',
+        dspLatencyLabel: 'Low-Latency PipeWire Graph',
       },
     },
     download: {
@@ -473,6 +559,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       shaLabel: 'SHA256',
       shaPending: 'Published automatically once the ISO build finishes',
       imageLabel: 'OCI Ref',
+      releasePrefix: 'Release',
+      copyOci: 'Copy bootc switch command',
+      copiedOci: 'Copied',
+      copyShort: 'Copy',
+      copiedCmd: 'Copied',
+      featuredSubtitle: 'Direct single-ISO image verified live from the download portal.',
+      verificationToggleShow: 'Show SHA256 & bootc switch',
+      verificationToggleHide: 'Hide verification details',
+      bootcSwitchLabel: 'Switch via bootc',
       guideTitle: 'Clean Installation Guide',
       guideSubtitle: 'Three verified steps from single-ISO download to your first atomic boot.',
       guideEditionPrompt: 'Commands tailored for:',
@@ -573,6 +668,16 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         base: 'Fedora 45 bootc',
         updates: 'Kōon Hub Arayüzü',
         iso: 'Tek Parça Doğrudan ISO',
+      },
+      specStrip: {
+        baseLabel: 'Fedora 45 bootc',
+        baseDetail: 'Değişmez OCI Çekirdeği',
+        kernelLabel: '6.13 Kōon Çekirdeği',
+        kernelDetail: 'BORE · 1000Hz · NTSYNC',
+        audioLabel: 'PipeWire · Kōon DSP',
+        audioDetail: '48 kHz · 44.1–192 kHz',
+        securityLabel: 'MOK Secure Boot',
+        securityDetail: 'İmzalı Çekirdek ve Modüller',
       },
       preview: {
         terminalTab: 'Terminal (bootc / ujust)',
@@ -700,6 +805,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         rollbackSlot: 'Geri Alma Yuvası',
         verifiedLabel: 'İmzalı OCI',
         instantLabel: 'ujust koon-rollback',
+        stackLayers: {
+          desktopTitle: 'Masaüstü Katmanı',
+          desktopMeta: 'KDE · Kōon Shell · GNOME · COSMIC',
+          kernelTitle: 'Kōon Çekirdeği',
+          kernelMeta: '6.13 · BORE · 1000Hz · NTSYNC',
+          baseTitle: 'Fedora 45 Tabanı',
+          baseMeta: 'İmzalı Salt Okunur OCI Kök',
+          rollbackBadge: 'Anında Geri Alma',
+        },
       },
       koonHub: {
         badge: 'Görsel Öncelikli · 4 Sürümde',
@@ -720,6 +834,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         description:
           'Terminali tercih ediyorsanız güncelleme, Secure Boot (parola: koonos), PipeWire ses, NVIDIA/GPU kurulumu, oyun ve geliştirici ortamları için tek komutluk tarifleri kullanabilirsiniz.',
         copied: 'Kopyalandı',
+        terminalTitle: 'Etkileşimli Tarif Önizleme',
         commands: [
           {
             cmd: 'ujust koon-update',
@@ -746,6 +861,38 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             desc: 'Rust, .NET/C# ve Node.js Distrobox geliştirici ortamını kur',
           },
         ],
+        outputs: {
+          'ujust koon-update': [
+            'ghcr.io/egehansimarikk/koon-os-kde:latest adresinden OCI farkları çekiliyor',
+            'ostree imzası ve katmanlı 6.13 çekirdeği doğrulanıyor...',
+            'Yuva #0 hazırlandı — önceki yuva ujust koon-rollback için korundu.',
+          ],
+          'ujust koon-secureboot': [
+            'Kōon OS MOK sertifikası (/etc/pki/akmods/certs/koon-os.der) hazırlanıyor...',
+            'Sonraki yeniden başlatma için mokutil --import kuyruğa alındı.',
+            'Mavi MokManager ekranında "koonos" parolasını girin.',
+          ],
+          'ujust setup-audio': [
+            'PipeWire 48 kHz varsayılan + dinamik 44.1–192 kHz örnekleme uygulanıyor...',
+            'Kōon DSP düşük gecikmeli arabellek (256 / 512 geçişi) yapılandırılıyor.',
+            'Kullanıcı PipeWire ve WirePlumber servisleri yenileniyor... TAMAM.',
+          ],
+          'ujust setup-gaming': [
+            'Steam, Heroic Games Launcher, MangoHud ve ProtonUp-Qt kuruluyor...',
+            'NTSYNC çekirdek desteği ve gamemode iyileştirmeleri etkinleştiriliyor.',
+            'Oyun altyapısı tüm Wayland oturumlarında kullanıma hazır.',
+          ],
+          'ujust setup-gpu': [
+            'GPU donanımı algılanıyor (NVIDIA GTX 16 / RTX 20–50 / AMD / Intel)...',
+            'İmzalı NVIDIA açık çekirdek modülleri ve Vulkan ICD yapılandırılıyor.',
+            'Yeni initramfs ve çekirdek parametreleri için yeniden başlatma gerekir.',
+          ],
+          'ujust koon-dev': [
+            'Root yetkisiz Podman ile koon-dev Distrobox konteyneri oluşturuluyor...',
+            'Rustup araç zinciri, .NET SDK (C#) ve Node.js LTS hazırlanıyor.',
+            'IDE ve CLI kısayolları ana sistem PATH dizinine aktarıldı.',
+          ],
+        },
       },
       hardware: {
         badge: 'Donanım Matrisi',
@@ -785,7 +932,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           'Wooting, ATK ve FGG Klavye/Fare',
           'Kōon Hub’da Widevine Anahtarı',
         ],
-        audioBadge: 'PipeWire Pro Ses',
+        audioBadge: 'PipeWire · Kōon DSP',
         audioTitle: 'Düşük Gecikmeli Dinamik Örnekleme Hızı',
         audioDescription:
           'ujust setup-audio ve ujust koon-audio-eq ile ayarlanır: 48 kHz varsayılan, 44.1–192 kHz arası otomatik dinamik geçiş ve anlık 256 / 512 örnek arabellek (buffer) anahtarı.',
@@ -794,6 +941,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           'Dinamik 44.1–192 kHz',
           '256 / 512 Buffer Geçişi',
         ],
+        dspCurveLabel: 'Kōon DSP · Parametrik EQ',
+        dspLatencyLabel: 'Düşük Gecikmeli PipeWire Grafiği',
       },
     },
     download: {
@@ -816,6 +965,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       shaLabel: 'SHA256',
       shaPending: 'ISO derlemesi tamamlandığında otomatik olarak yayımlanır',
       imageLabel: 'OCI İmaj',
+      releasePrefix: 'Sürüm',
+      copyOci: 'bootc switch komutunu kopyala',
+      copiedOci: 'Kopyalandı',
+      copyShort: 'Kopyala',
+      copiedCmd: 'Kopyalandı',
+      featuredSubtitle: 'İndirme portalından canlı doğrulanan tek parça ISO kalıbı.',
+      verificationToggleShow: 'SHA256 ve bootc switch’i göster',
+      verificationToggleHide: 'Doğrulama ayrıntılarını gizle',
+      bootcSwitchLabel: 'bootc ile geç',
       guideTitle: 'Temiz Kurulum Rehberi',
       guideSubtitle: 'Tek parça ISO indirmeden ilk atomik açılışa kadar üç doğrulanmış adım.',
       guideEditionPrompt: 'Komutların uyarlandığı sürüm:',

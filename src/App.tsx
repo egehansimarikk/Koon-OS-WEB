@@ -57,33 +57,39 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#09090B] text-zinc-100">
-      <Navbar lang={lang} onChangeLang={setLang} t={t.nav} />
+    <div className="bg-atmosphere relative min-h-screen overflow-x-clip text-zinc-100">
+      <div
+        aria-hidden="true"
+        className="bg-noise-subtle pointer-events-none fixed inset-0 z-0"
+      />
+      <div className="relative z-10">
+        <Navbar lang={lang} onChangeLang={setLang} t={t.nav} />
 
-      <main>
-        <Hero t={t.hero} lightboxCopy={t.lightbox} release={release} />
+        <main>
+          <Hero t={t.hero} release={release} />
 
-        <EditionsShowcase
-          t={t.editions}
-          lightboxCopy={t.lightbox}
-          selectedEdition={selectedEdition}
-          onSelectEdition={setSelectedEdition}
-          onJumpToDownload={handleJumpToDownload}
-        />
+          <EditionsShowcase
+            t={t.editions}
+            lightboxCopy={t.lightbox}
+            selectedEdition={selectedEdition}
+            onSelectEdition={setSelectedEdition}
+            onJumpToDownload={handleJumpToDownload}
+          />
 
-        <BentoFeatures t={t.features} />
+          <BentoFeatures t={t.features} />
 
-        <DownloadSection
-          t={t.download}
-          editionNames={t.editions.items}
-          selectedEdition={selectedEdition}
-          onSelectEdition={setSelectedEdition}
-          release={release}
-          isoMeta={isoMetadata.editions}
-        />
-      </main>
+          <DownloadSection
+            t={t.download}
+            editionNames={t.editions.items}
+            selectedEdition={selectedEdition}
+            onSelectEdition={setSelectedEdition}
+            release={release}
+            isoMeta={isoMetadata.editions}
+          />
+        </main>
 
-      <Footer t={t.footer} version={release.version} />
+        <Footer t={t.footer} version={release.version} />
+      </div>
     </div>
   );
 }

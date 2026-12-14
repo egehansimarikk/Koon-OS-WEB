@@ -10,7 +10,8 @@ interface FooterProps {
 
 export function Footer({ t, version }: FooterProps) {
   return (
-    <footer className="overflow-x-clip bg-[#09090B] py-12 sm:py-14">
+    <footer className="relative overflow-x-clip bg-[#07080C]/90 py-12 sm:py-14">
+      <div aria-hidden="true" className="section-divider absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
           {/* Brand Column */}
@@ -116,7 +117,7 @@ export function Footer({ t, version }: FooterProps) {
                 href={RELEASE_CONFIG.kofiUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.06] hover:text-white"
+                className="glass-card glass-card-interactive inline-flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:-translate-y-0.5 hover:border-cyan-400/45 hover:text-white"
               >
                 <span className="inline-flex items-center gap-2">
                   <Coffee className="h-4 w-4 text-cyan-400" />
@@ -129,7 +130,7 @@ export function Footer({ t, version }: FooterProps) {
                 href={RELEASE_CONFIG.kreosusUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-indigo-400/40 hover:bg-white/[0.06] hover:text-white"
+                className="glass-card glass-card-interactive inline-flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:-translate-y-0.5 hover:border-indigo-400/45 hover:text-white"
               >
                 <span className="inline-flex items-center gap-2">
                   <Heart className="h-4 w-4 text-indigo-400" />

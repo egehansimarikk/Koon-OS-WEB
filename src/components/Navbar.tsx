@@ -16,7 +16,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
   const closeMenu = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090B]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#08090D]/80 shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
@@ -40,22 +40,22 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
         </div>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary">
           <a
             href="#features"
-            className="text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+            className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
             {t.features}
           </a>
           <a
             href="#editions"
-            className="text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+            className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
             {t.editions}
           </a>
           <a
             href="#download"
-            className="text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+            className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
             {t.download}
           </a>
@@ -63,7 +63,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
             href={RELEASE_CONFIG.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+            className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
             <span>{t.github}</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
@@ -74,7 +74,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
         <div className="hidden items-center gap-3 md:flex">
           {/* EN / TR Switcher */}
           <div
-            className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5"
+            className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
             role="group"
             aria-label="Language switcher"
           >
@@ -83,7 +83,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
               onClick={() => onChangeLang('en')}
               className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 lang === 'en'
-                  ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/30'
+                  ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/35'
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -94,7 +94,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
               onClick={() => onChangeLang('tr')}
               className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                 lang === 'tr'
-                  ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/30'
+                  ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/35'
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -104,7 +104,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
 
           <a
             href="#download"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition-all hover:brightness-110"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-6px_rgba(99,102,241,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_24px_-6px_rgba(56,189,248,0.5)]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>{t.downloadCta}</span>

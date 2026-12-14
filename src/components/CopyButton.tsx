@@ -8,6 +8,7 @@ interface CopyButtonProps {
   className?: string;
   iconOnly?: boolean;
   touchFriendly?: boolean;
+  showCopiedText?: boolean;
 }
 
 export function CopyButton({
@@ -17,6 +18,7 @@ export function CopyButton({
   className = '',
   iconOnly = false,
   touchFriendly = false,
+  showCopiedText = true,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
@@ -39,22 +41,28 @@ export function CopyButton({
     window.setTimeout(() => setCopied(false), 1800);
   }
 
+  const showText = !iconOnly || (copied && showCopiedText);
+
   return (
     <button
       type="button"
       onClick={() => void handleCopy()}
       aria-label={copied ? copiedLabel : label}
       title={copied ? copiedLabel : label}
-      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
-        touchFriendly ? 'min-h-[44px] min-w-[44px] px-3 py-2' : 'px-2.5 py-1.5'
+      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer ${
+        touchFriendly ? 'min-h-[40px] min-w-[40px] px-2.5 py-1.5 sm:min-h-[42px] sm:min-w-[42px] sm:px-3' : 'px-2.5 py-1.5'
       } ${
         copied
-          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-          : 'border-white/10 bg-white/5 text-zinc-300 hover:border-white/20 hover:bg-white/10 hover:text-white'
+          ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_-4px_rgba(16,185,129,0.45)]'
+          : 'border-white/10 bg-white/[0.04] text-zinc-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-white/25 hover:bg-white/[0.09] hover:text-white'
       } ${className}`}
     >
-      {copied ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Copy className="h-3.5 w-3.5 shrink-0" />}
-      {!iconOnly && <span>{copied ? copiedLabel : label}</span>}
+      {copied ? (
+        <Check className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+      ) : (
+        <Copy className="h-3.5 w-3.5 shrink-0" />
+      )}
+      {showText && <span>{copied ? copiedLabel : label}</span>}
     </button>
   );
 }
