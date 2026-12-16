@@ -1,14 +1,23 @@
+import type { MouseEvent } from 'react';
 import { ArrowUpRight, Coffee, Heart } from 'lucide-react';
 import { RELEASE_CONFIG } from '../config/releases';
 import type { Translations } from '../i18n/translations';
 import { KoonLogo } from './KoonLogo';
+import type { AppRoute } from './Navbar';
 
 interface FooterProps {
   t: Translations['footer'];
   version: string;
+  onNavigate: (path: AppRoute, hash?: string) => void;
 }
 
-export function Footer({ t, version }: FooterProps) {
+export function Footer({ t, version, onNavigate }: FooterProps) {
+  function handleNavClick(event: MouseEvent<HTMLAnchorElement>, path: AppRoute, hash?: string) {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+      event.preventDefault();
+      onNavigate(path, hash);
+    }
+  }
   return (
     <footer className="relative overflow-x-clip bg-[#07080C]/90 py-12 sm:py-14">
       <div aria-hidden="true" className="section-divider absolute inset-x-0 top-0" />
@@ -17,7 +26,11 @@ export function Footer({ t, version }: FooterProps) {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <div className="flex flex-wrap items-center gap-2.5">
-              <a href="#top" className="inline-flex items-center gap-2.5 text-white">
+              <a
+                href="/"
+                onClick={(e) => handleNavClick(e, '/', 'top')}
+                className="inline-flex items-center gap-2.5 text-white"
+              >
                 <KoonLogo size={28} />
                 <span className="font-display text-lg font-bold tracking-tight">
                   Kōon <span className="text-indigo-400">OS</span>
@@ -48,17 +61,38 @@ export function Footer({ t, version }: FooterProps) {
             </h3>
             <ul className="mt-3 space-y-2.5 text-sm text-zinc-400">
               <li>
-                <a href="#features" className="transition-colors hover:text-white">
+                <a
+                  href="/#features"
+                  onClick={(e) => handleNavClick(e, '/', 'features')}
+                  className="transition-colors hover:text-white"
+                >
                   {t.links.features}
                 </a>
               </li>
               <li>
-                <a href="#editions" className="transition-colors hover:text-white">
+                <a
+                  href="/#editions"
+                  onClick={(e) => handleNavClick(e, '/', 'editions')}
+                  className="transition-colors hover:text-white"
+                >
                   {t.links.editions}
                 </a>
               </li>
               <li>
-                <a href="#download" className="transition-colors hover:text-white">
+                <a
+                  href="/apps"
+                  onClick={(e) => handleNavClick(e, '/apps')}
+                  className="transition-colors hover:text-white"
+                >
+                  {t.links.apps}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#download"
+                  onClick={(e) => handleNavClick(e, '/', 'download')}
+                  className="transition-colors hover:text-white"
+                >
                   {t.links.download}
                 </a>
               </li>

@@ -1,3 +1,4 @@
+import type { AppId, PackageFormat } from '../config/apps';
 import type { EditionId, KdeThemeId } from '../config/releases';
 
 export type Language = 'en' | 'tr';
@@ -19,6 +20,7 @@ export interface Translations {
   nav: {
     features: string;
     editions: string;
+    apps: string;
     download: string;
     github: string;
     downloadCta: string;
@@ -212,6 +214,34 @@ export interface Translations {
       };
     };
   };
+  apps: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    backToHome: string;
+    koonNativeBadge: string;
+    downloadPrimary: string;
+    allPackagesLabel: string;
+    recommendedKoonTag: string;
+    viewGithub: string;
+    openRelease: string;
+    releaseNotesShow: string;
+    releaseNotesHide: string;
+    publishedLabel: string;
+    syncedLabel: string;
+    loadingLabel: string;
+    retryBtn: string;
+    errorTitle: string;
+    errorDesc: string;
+    fallbackReleasesBtn: string;
+    cachedNotice: string;
+    noAssetsNote: string;
+    statsApps: string;
+    statsDirect: string;
+    statsRust: string;
+    formats: Record<PackageFormat, { badge: string; label: string }>;
+    items: Record<AppId, { category: string; description: string }>;
+  };
   footer: {
     tagline: string;
     projectHeading: string;
@@ -220,6 +250,7 @@ export interface Translations {
     links: {
       features: string;
       editions: string;
+      apps: string;
       download: string;
       repo: string;
       koonShell: string;
@@ -237,6 +268,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     nav: {
       features: 'Features',
       editions: 'Editions',
+      apps: 'Apps',
       download: 'Download',
       github: 'GitHub',
       downloadCta: 'Download',
@@ -619,6 +651,68 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         },
       },
     },
+    apps: {
+      eyebrow: 'Kōon Ecosystem',
+      title: 'Native Rust Desktop Apps',
+      subtitle:
+        'Purpose-built audio, DSP, and web applications engineered in Rust for Kōon OS and modern Linux distributions—with direct release packages synced automatically.',
+      backToHome: 'Back to Kōon OS',
+      koonNativeBadge: 'Kōon OS Native',
+      downloadPrimary: 'Download {format}',
+      allPackagesLabel: 'Direct Release Packages',
+      recommendedKoonTag: 'Kōon OS / Fedora',
+      viewGithub: 'GitHub Repository',
+      openRelease: 'Release Page',
+      releaseNotesShow: 'Release Notes',
+      releaseNotesHide: 'Hide Notes',
+      publishedLabel: 'Published',
+      syncedLabel: 'Manifest synced',
+      loadingLabel: 'Loading latest releases...',
+      retryBtn: 'Retry',
+      errorTitle: 'Live manifest temporarily unavailable',
+      errorDesc:
+        'Could not load /apps-manifest.json right now. You can retry or download any release directly from GitHub below.',
+      fallbackReleasesBtn: 'Download from GitHub Releases',
+      cachedNotice: 'Showing cached release snapshot',
+      noAssetsNote: 'No packaged binaries attached to this release.',
+      statsApps: '4 Native Apps',
+      statsDirect: 'Direct Release Binaries',
+      statsRust: '100% Rust & PipeWire Ready',
+      formats: {
+        rpm: { badge: '.rpm', label: 'Fedora · Kōon OS' },
+        deb: { badge: '.deb', label: 'Debian · Ubuntu' },
+        'pkg.tar.zst': { badge: '.pkg.tar.zst', label: 'Arch Linux' },
+        pkgbuild: { badge: 'PKGBUILD', label: 'Arch Build' },
+        appimage: { badge: '.AppImage', label: 'Universal Linux' },
+        'tar.gz': { badge: '.tar.gz', label: 'Linux Tarball' },
+        exe: { badge: '.exe', label: 'Windows' },
+        msi: { badge: '.msi', label: 'Windows MSI' },
+        dmg: { badge: '.dmg', label: 'macOS' },
+        other: { badge: 'File', label: 'Package' },
+      },
+      items: {
+        Neiro: {
+          category: 'YouTube Music Client',
+          description:
+            'A native, pure-Rust YouTube Music desktop client for Linux featuring a custom low-latency audio engine, autoplay radio queue, Kōon DSP integration, and dynamic Material You UI.',
+        },
+        Nocturne: {
+          category: 'Deezer HiFi Client',
+          description:
+            'High-performance native Deezer HiFi desktop client built with Rust & GPUI—featuring PipeWire & WASAPI audio, 10-band EQ, encrypted offline cache, Discord RPC, and Last.fm.',
+        },
+        koondsp: {
+          category: 'System Audio DSP & EQ',
+          description:
+            'System-wide real-time audio DSP and parametric EQ for PipeWire on Linux, built in Rust & Slint with native AutoEQ import and a built-in FR-to-Target curve solver.',
+        },
+        Prism: {
+          category: 'Web Browser · CEF',
+          description:
+            'High-performance Linux browser built in Rust with Chromium Embedded Framework (CEF) and Slint UI—featuring 144Hz OSR rendering, native WebHID, MPRIS2 controls, ad/tracker shield, and app mode.',
+        },
+      },
+    },
     footer: {
       tagline:
         'An immutable, Fedora bootc-based Linux distribution built for zero-terminal daily control, atomic reliability, and expressive desktop craft.',
@@ -628,6 +722,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       links: {
         features: 'Architecture & Features',
         editions: 'Desktop Editions',
+        apps: 'Apps Ecosystem',
         download: 'Direct ISO Downloads',
         repo: 'koon-os on GitHub',
         koonShell: 'koon-shell on GitHub',
@@ -643,6 +738,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     nav: {
       features: 'Özellikler',
       editions: 'Sürümler',
+      apps: 'Uygulamalar',
       download: 'İndir',
       github: 'GitHub',
       downloadCta: 'İndir',
@@ -1025,6 +1121,68 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         },
       },
     },
+    apps: {
+      eyebrow: 'Kōon Ekosistemi',
+      title: 'Yerel Rust Masaüstü Uygulamaları',
+      subtitle:
+        'Kōon OS ve modern Linux dağıtımları için Rust ile geliştirilmiş ses, DSP ve web uygulamaları—en güncel sürüm paketlerini doğrudan buradan indirin.',
+      backToHome: 'Kōon OS Ana Sayfası',
+      koonNativeBadge: 'Kōon OS Yerel',
+      downloadPrimary: '{format} İndir',
+      allPackagesLabel: 'Doğrudan Sürüm Paketleri',
+      recommendedKoonTag: 'Kōon OS / Fedora',
+      viewGithub: 'GitHub Deposu',
+      openRelease: 'Sürüm Sayfası',
+      releaseNotesShow: 'Sürüm Notları',
+      releaseNotesHide: 'Notları Gizle',
+      publishedLabel: 'Yayımlanma',
+      syncedLabel: 'Manifest güncel',
+      loadingLabel: 'Güncel sürümler yükleniyor...',
+      retryBtn: 'Tekrar Dene',
+      errorTitle: 'Canlı manifest şu an yüklenemedi',
+      errorDesc:
+        '/apps-manifest.json dosyasına şu anda ulaşılamıyor. Yeniden deneyebilir veya sürümleri doğrudan GitHub üzerinden indirebilirsiniz.',
+      fallbackReleasesBtn: 'GitHub Sürümlerinden İndir',
+      cachedNotice: 'Önbelleğe alınmış sürüm bilgisi gösteriliyor',
+      noAssetsNote: 'Bu sürümde paket dosyası bulunamadı.',
+      statsApps: '4 Yerel Uygulama',
+      statsDirect: 'Doğrudan Paket İndirme',
+      statsRust: '%100 Rust ve PipeWire Hazır',
+      formats: {
+        rpm: { badge: '.rpm', label: 'Fedora · Kōon OS' },
+        deb: { badge: '.deb', label: 'Debian · Ubuntu' },
+        'pkg.tar.zst': { badge: '.pkg.tar.zst', label: 'Arch Linux' },
+        pkgbuild: { badge: 'PKGBUILD', label: 'Arch Derleme' },
+        appimage: { badge: '.AppImage', label: 'Evrensel Linux' },
+        'tar.gz': { badge: '.tar.gz', label: 'Linux Arşivi' },
+        exe: { badge: '.exe', label: 'Windows' },
+        msi: { badge: '.msi', label: 'Windows MSI' },
+        dmg: { badge: '.dmg', label: 'macOS' },
+        other: { badge: 'Dosya', label: 'Paket' },
+      },
+      items: {
+        Neiro: {
+          category: 'YouTube Music İstemcisi',
+          description:
+            'Özel düşük gecikmeli ses motoru, otomatik radyo kuyruğu, Kōon DSP entegrasyonu ve dinamik Material You arayüzüyle Linux için saf Rust tabanlı YouTube Music masaüstü istemcisi.',
+        },
+        Nocturne: {
+          category: 'Deezer HiFi İstemcisi',
+          description:
+            'Rust ve GPUI ile geliştirilmiş yüksek performanslı yerel Deezer HiFi masaüstü istemcisi; PipeWire/WASAPI ses çıkışı, 10 bant EQ, şifreli çevrimdışı önbellek, Discord RPC ve Last.fm sunar.',
+        },
+        koondsp: {
+          category: 'Sistem Geneli Ses DSP ve EQ',
+          description:
+            'Linux PipeWire için sistem geneli gerçek zamanlı ses DSP ve parametrik ekolayzer; Rust ve Slint ile geliştirilmiş yerel AutoEQ içe aktarma ve FR-hedef eğri çözücüsü içerir.',
+        },
+        Prism: {
+          category: 'Web Tarayıcı · CEF',
+          description:
+            'Rust, Chromium Embedded Framework (CEF) ve Slint UI ile geliştirilmiş yüksek performanslı Linux tarayıcısı; 144Hz OSR işleme, yerel WebHID, MPRIS2 medya kontrolleri, reklam/izleyici kalkanı ve uygulama modu sunar.',
+        },
+      },
+    },
     footer: {
       tagline:
         'Terminalsiz günlük kontrol, atomik güvenilirlik ve özenli masaüstü tasarımı için geliştirilmiş değişmez, Fedora bootc tabanlı Linux dağıtımı.',
@@ -1034,6 +1192,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       links: {
         features: 'Mimari ve Özellikler',
         editions: 'Masaüstü Sürümleri',
+        apps: 'Uygulamalar',
         download: 'Doğrudan ISO İndirmeleri',
         repo: 'GitHub’da koon-os',
         koonShell: 'GitHub’da koon-shell',

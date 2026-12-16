@@ -35,6 +35,7 @@ jobs:
             --exclude='sitemap.xml' \
             --exclude='downloads/' \
             --exclude='manifest.json' \
+            --exclude='apps-manifest.json' \
             --exclude='*.iso' \
             --exclude='*.sha256*' \
             dist/ /var/www/koon-os/

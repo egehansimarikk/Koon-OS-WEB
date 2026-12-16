@@ -1,0 +1,75 @@
+export type AppId = 'Neiro' | 'Nocturne' | 'koondsp' | 'Prism';
+
+export type AppAccent = 'indigo' | 'violet' | 'emerald' | 'cyan';
+
+export type PackageFormat =
+  | 'rpm'
+  | 'deb'
+  | 'pkg.tar.zst'
+  | 'pkgbuild'
+  | 'appimage'
+  | 'tar.gz'
+  | 'exe'
+  | 'msi'
+  | 'dmg'
+  | 'other';
+
+export type PackagePlatform = 'linux' | 'windows' | 'macos' | 'other';
+
+export type AppIconType = 'music' | 'disc' | 'sliders' | 'globe';
+
+export interface AppCatalogItem {
+  id: AppId;
+  name: string;
+  repoUrl: string;
+  releasesUrl: string;
+  accent: AppAccent;
+  icon: AppIconType;
+  koonNative: boolean;
+  techTags: string[];
+}
+
+export const APPS_MANIFEST_URL = '/apps-manifest.json';
+
+export const APP_CATALOG: AppCatalogItem[] = [
+  {
+    id: 'Neiro',
+    name: 'Neiro',
+    repoUrl: 'https://github.com/egehansimarikk/Neiro',
+    releasesUrl: 'https://github.com/egehansimarikk/Neiro/releases/latest',
+    accent: 'indigo',
+    icon: 'music',
+    koonNative: true,
+    techTags: ['Rust', 'PipeWire', 'Material You'],
+  },
+  {
+    id: 'Nocturne',
+    name: 'Nocturne',
+    repoUrl: 'https://github.com/egehansimarikk/Nocturne',
+    releasesUrl: 'https://github.com/egehansimarikk/Nocturne/releases/latest',
+    accent: 'violet',
+    icon: 'disc',
+    koonNative: true,
+    techTags: ['Rust', 'GPUI', 'HiFi', '10-Band EQ'],
+  },
+  {
+    id: 'koondsp',
+    name: 'koondsp',
+    repoUrl: 'https://github.com/egehansimarikk/koondsp',
+    releasesUrl: 'https://github.com/egehansimarikk/koondsp/releases/latest',
+    accent: 'emerald',
+    icon: 'sliders',
+    koonNative: true,
+    techTags: ['Rust', 'Slint', 'PipeWire', 'AutoEQ'],
+  },
+  {
+    id: 'Prism',
+    name: 'Prism',
+    repoUrl: 'https://github.com/egehansimarikk/Prism',
+    releasesUrl: 'https://github.com/egehansimarikk/Prism/releases/latest',
+    accent: 'cyan',
+    icon: 'globe',
+    koonNative: true,
+    techTags: ['Rust', 'CEF', 'Slint', '144Hz'],
+  },
+];

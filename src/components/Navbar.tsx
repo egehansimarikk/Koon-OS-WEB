@@ -1,19 +1,41 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { RELEASE_CONFIG } from '../config/releases';
 import type { Language, Translations } from '../i18n/translations';
 import { KoonLogo } from './KoonLogo';
 
+export type AppRoute = '/' | '/apps';
+
 interface NavbarProps {
+  currentPath: AppRoute;
+  onNavigate: (path: AppRoute, hash?: string) => void;
   lang: Language;
   onChangeLang: (lang: Language) => void;
   t: Translations['nav'];
 }
 
-export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
+function isPlainLeftClick(event: MouseEvent<HTMLAnchorElement>): boolean {
+  return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0;
+}
+
+export function Navbar({ currentPath, onNavigate, lang, onChangeLang, t }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const closeMenu = () => setMobileOpen(false);
+
+  function handleNavClick(
+    event: MouseEvent<HTMLAnchorElement>,
+    path: AppRoute,
+    hash?: string,
+    closeDrawer = false,
+  ) {
+    if (!isPlainLeftClick(event)) return;
+    event.preventDefault();
+    if (closeDrawer) closeMenu();
+    onNavigate(path, hash);
+  }
+
+  const isAppsActive = currentPath === '/apps';
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#08090D]/80 shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl">
@@ -21,7 +43,8 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
         {/* Brand */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <a
-            href="#top"
+            href="/"
+            onClick={(e) => handleNavClick(e, '/', 'top')}
             className="group flex shrink-0 items-center gap-2.5 text-white transition-opacity hover:opacity-90"
           >
             <KoonLogo size={30} className="transition-transform duration-200 group-hover:scale-105" />
@@ -42,19 +65,34 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
         {/* Desktop Nav Links */}
         <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary">
           <a
-            href="#features"
+            href="/#features"
+            onClick={(e) => handleNavClick(e, '/', 'features')}
             className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
             {t.features}
           </a>
           <a
-            href="#editions"
+            href="/#editions"
+            onClick={(e) => handleNavClick(e, '/', 'editions')}
             className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
             {t.editions}
           </a>
           <a
-            href="#download"
+            href="/apps"
+            onClick={(e) => handleNavClick(e, '/apps')}
+            aria-current={isAppsActive ? 'page' : undefined}
+            className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+              isAppsActive
+                ? 'bg-indigo-500/15 text-indigo-200 ring-1 ring-indigo-400/30'
+                : 'text-zinc-400 hover:bg-white/[0.05] hover:text-white'
+            }`}
+          >
+            {t.apps}
+          </a>
+          <a
+            href="/#download"
+            onClick={(e) => handleNavClick(e, '/', 'download')}
             className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
             {t.download}
@@ -103,7 +141,8 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
           </div>
 
           <a
-            href="#download"
+            href="/#download"
+            onClick={(e) => handleNavClick(e, '/', 'download')}
             className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-6px_rgba(99,102,241,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_24px_-6px_rgba(56,189,248,0.5)]"
           >
             <Download className="h-3.5 w-3.5" />
@@ -154,22 +193,34 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
         <div className="border-t border-white/10 bg-[#0D1117]/95 px-4 py-4 backdrop-blur-xl md:hidden">
           <div className="flex flex-col gap-1.5">
             <a
-              href="#features"
-              onClick={closeMenu}
+              href="/#features"
+              onClick={(e) => handleNavClick(e, '/', 'features', true)}
               className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
               {t.features}
             </a>
             <a
-              href="#editions"
-              onClick={closeMenu}
+              href="/#editions"
+              onClick={(e) => handleNavClick(e, '/', 'editions', true)}
               className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
               {t.editions}
             </a>
             <a
-              href="#download"
-              onClick={closeMenu}
+              href="/apps"
+              onClick={(e) => handleNavClick(e, '/apps', undefined, true)}
+              aria-current={isAppsActive ? 'page' : undefined}
+              className={`flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium ${
+                isAppsActive
+                  ? 'bg-indigo-500/15 text-indigo-200 ring-1 ring-indigo-400/30'
+                  : 'text-zinc-300 hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              {t.apps}
+            </a>
+            <a
+              href="/#download"
+              onClick={(e) => handleNavClick(e, '/', 'download', true)}
               className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
             >
               {t.download}
@@ -195,8 +246,8 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
               <ArrowUpRight className="h-4 w-4 text-zinc-500" />
             </a>
             <a
-              href="#download"
-              onClick={closeMenu}
+              href="/#download"
+              onClick={(e) => handleNavClick(e, '/', 'download', true)}
               className="mt-2 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-4 text-sm font-semibold text-white"
             >
               <Download className="h-4 w-4" />
