@@ -25,6 +25,7 @@ export interface AppCatalogItem {
   releasesUrl: string;
   accent: AppAccent;
   icon: AppIconType;
+  iconUrl: string;
   koonNative: boolean;
   techTags: string[];
 }
@@ -39,6 +40,7 @@ export const APP_CATALOG: AppCatalogItem[] = [
     releasesUrl: 'https://github.com/egehansimarikk/Neiro/releases/latest',
     accent: 'indigo',
     icon: 'music',
+    iconUrl: '/apps/neiro.svg',
     koonNative: true,
     techTags: ['Rust', 'PipeWire', 'Material You'],
   },
@@ -49,6 +51,7 @@ export const APP_CATALOG: AppCatalogItem[] = [
     releasesUrl: 'https://github.com/egehansimarikk/Nocturne/releases/latest',
     accent: 'violet',
     icon: 'disc',
+    iconUrl: '/apps/nocturne.png',
     koonNative: true,
     techTags: ['Rust', 'GPUI', 'HiFi', '10-Band EQ'],
   },
@@ -59,6 +62,7 @@ export const APP_CATALOG: AppCatalogItem[] = [
     releasesUrl: 'https://github.com/egehansimarikk/koondsp/releases/latest',
     accent: 'emerald',
     icon: 'sliders',
+    iconUrl: '/apps/koondsp.svg',
     koonNative: true,
     techTags: ['Rust', 'Slint', 'PipeWire', 'AutoEQ'],
   },
@@ -69,6 +73,7 @@ export const APP_CATALOG: AppCatalogItem[] = [
     releasesUrl: 'https://github.com/egehansimarikk/Prism/releases/latest',
     accent: 'cyan',
     icon: 'globe',
+    iconUrl: '/apps/prism.svg',
     koonNative: true,
     techTags: ['Rust', 'CEF', 'Slint', '144Hz'],
   },

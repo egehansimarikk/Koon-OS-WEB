@@ -177,6 +177,7 @@ function AppEcosystemCard({
   isExpanded,
   onToggleNotes,
 }: AppEcosystemCardProps) {
+  const [imgError, setImgError] = useState(false);
   const copy = t.items[app.id];
   const assets: AppReleaseAsset[] = entry?.assets ?? [];
   const primaryAsset = assets[0] ?? null;
@@ -197,11 +198,25 @@ function AppEcosystemCard({
         {/* Card Header */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
-            <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${ACCENT_ICON_BOX[app.accent]}`}
-            >
-              {renderAppIcon(app.icon)}
-            </div>
+            {!imgError ? (
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                <img
+                  src={app.iconUrl}
+                  alt={`${app.name} logo`}
+                  width={48}
+                  height={48}
+                  decoding="async"
+                  onError={() => setImgError(true)}
+                  className="h-full w-full rounded-[10px] object-contain"
+                />
+              </div>
+            ) : (
+              <div
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${ACCENT_ICON_BOX[app.accent]}`}
+              >
+                {renderAppIcon(app.icon)}
+              </div>
+            )}
             <div className="min-w-0">
               <h2 className="truncate font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
                 {app.name}
