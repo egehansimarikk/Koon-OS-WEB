@@ -55,13 +55,26 @@ const ACCENT_ICON_BOX: Record<AppAccent, string> = {
   cyan: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-300',
 };
 
+const FORMAT_PRIORITY: Record<PackageFormat, number> = {
+  'tar.gz': 0,
+  appimage: 1,
+  rpm: 2,
+  deb: 3,
+  'pkg.tar.zst': 4,
+  pkgbuild: 5,
+  exe: 6,
+  msi: 7,
+  dmg: 8,
+  other: 9,
+};
+
 const FORMAT_BADGE_CLASSES: Record<PackageFormat, string> = {
   rpm: 'border-indigo-400/35 bg-indigo-500/15 text-indigo-200',
   deb: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
   'pkg.tar.zst': 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
   pkgbuild: 'border-cyan-400/30 bg-cyan-500/10 text-cyan-300',
   appimage: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
-  'tar.gz': 'border-zinc-400/25 bg-white/[0.06] text-zinc-200',
+  'tar.gz': 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
   exe: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
   msi: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
   dmg: 'border-violet-400/35 bg-violet-500/15 text-violet-200',
@@ -179,8 +192,21 @@ function AppEcosystemCard({
 }: AppEcosystemCardProps) {
   const [imgError, setImgError] = useState(false);
   const copy = t.items[app.id];
-  const assets: AppReleaseAsset[] = entry?.assets ?? [];
+  const assets: AppReleaseAsset[] = [...(entry?.assets ?? [])].sort(
+    (a, b) =>
+      (FORMAT_PRIORITY[a.format] ?? 99) - (FORMAT_PRIORITY[b.format] ?? 99) ||
+      a.name.localeCompare(b.name),
+  );
   const primaryAsset = assets[0] ?? null;
+  const primaryPillLabel = !primaryAsset
+    ? null
+    : primaryAsset.format === 'tar.gz'
+      ? t.primaryBadgePortable
+      : primaryAsset.format === 'appimage'
+        ? t.primaryBadgeUniversal
+        : (t.formats[primaryAsset.format]?.label ?? primaryAsset.format);
+  const isPortablePrimary =
+    primaryAsset?.format === 'tar.gz' || primaryAsset?.format === 'appimage';
   const publishedDate = formatIsoDate(entry?.published_at, lang);
   const releaseNotes = entry?.body?.trim() ?? '';
 
@@ -286,9 +312,15 @@ function AppEcosystemCard({
               <Package className="h-3.5 w-3.5 text-cyan-400" />
               <span>{t.allPackagesLabel}</span>
             </span>
-            {primaryAsset?.format === 'rpm' && (
-              <span className="rounded-full border border-indigo-400/30 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-indigo-200">
-                {t.recommendedKoonTag}
+            {primaryPillLabel && (
+              <span
+                className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium ${
+                  isPortablePrimary
+                    ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200'
+                    : 'border-indigo-400/30 bg-indigo-500/10 text-indigo-200'
+                }`}
+              >
+                {primaryPillLabel}
               </span>
             )}
           </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AppsPage } from './components/AppsPage';
+import { AppsTeaser } from './components/AppsTeaser';
 import { BentoFeatures } from './components/BentoFeatures';
 import { DownloadSection } from './components/DownloadSection';
 import { EditionsShowcase } from './components/EditionsShowcase';
@@ -147,6 +148,12 @@ export function App() {
             />
 
             <BentoFeatures t={t.features} />
+
+            <AppsTeaser
+              t={t.appsTeaser}
+              appItems={t.apps.items}
+              onNavigateApps={() => handleNavigate('/apps')}
+            />
 
             <DownloadSection
               t={t.download}

@@ -222,7 +222,8 @@ export interface Translations {
     koonNativeBadge: string;
     downloadPrimary: string;
     allPackagesLabel: string;
-    recommendedKoonTag: string;
+    primaryBadgePortable: string;
+    primaryBadgeUniversal: string;
     viewGithub: string;
     openRelease: string;
     releaseNotesShow: string;
@@ -241,6 +242,13 @@ export interface Translations {
     statsRust: string;
     formats: Record<PackageFormat, { badge: string; label: string }>;
     items: Record<AppId, { category: string; description: string }>;
+  };
+  appsTeaser: {
+    eyebrow: string;
+    title: string;
+    summary: string;
+    cta: string;
+    badge: string;
   };
   footer: {
     tagline: string;
@@ -660,7 +668,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       koonNativeBadge: 'Kōon OS Native',
       downloadPrimary: 'Download {format}',
       allPackagesLabel: 'Direct Release Packages',
-      recommendedKoonTag: 'Kōon OS / Fedora',
+      primaryBadgePortable: 'Kōon OS / Portable',
+      primaryBadgeUniversal: 'Kōon OS / Universal',
       viewGithub: 'GitHub Repository',
       openRelease: 'Release Page',
       releaseNotesShow: 'Release Notes',
@@ -679,12 +688,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       statsDirect: 'Direct Release Binaries',
       statsRust: '100% Rust & PipeWire Ready',
       formats: {
-        rpm: { badge: '.rpm', label: 'Fedora · Kōon OS' },
-        deb: { badge: '.deb', label: 'Debian · Ubuntu' },
+        rpm: { badge: '.rpm', label: 'Fedora / RHEL (RPM)' },
+        deb: { badge: '.deb', label: 'Debian / Ubuntu' },
         'pkg.tar.zst': { badge: '.pkg.tar.zst', label: 'Arch Linux' },
         pkgbuild: { badge: 'PKGBUILD', label: 'Arch Build' },
-        appimage: { badge: '.AppImage', label: 'Universal Linux' },
-        'tar.gz': { badge: '.tar.gz', label: 'Linux Tarball' },
+        appimage: { badge: '.AppImage', label: 'AppImage (Kōon OS / Universal)' },
+        'tar.gz': { badge: '.tar.gz', label: 'Linux Tarball (Kōon OS / Portable)' },
         exe: { badge: '.exe', label: 'Windows' },
         msi: { badge: '.msi', label: 'Windows MSI' },
         dmg: { badge: '.dmg', label: 'macOS' },
@@ -712,6 +721,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             'High-performance Linux browser built in Rust with Chromium Embedded Framework (CEF) and Slint UI—featuring 144Hz OSR rendering, native WebHID, MPRIS2 controls, ad/tracker shield, and app mode.',
         },
       },
+    },
+    appsTeaser: {
+      eyebrow: 'Ecosystem & Native Apps',
+      title: 'Native Rust desktop apps, ready to run anywhere',
+      summary:
+        'Explore Neiro, Nocturne, koondsp, and Prism—fast, portable Rust apps crafted for Hi-Res audio, PipeWire DSP, and 144Hz browsing.',
+      cta: 'Explore & Download Apps',
+      badge: 'Portable · Kōon OS Native',
     },
     footer: {
       tagline:
@@ -1130,7 +1147,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       koonNativeBadge: 'Kōon OS Yerel',
       downloadPrimary: '{format} İndir',
       allPackagesLabel: 'Doğrudan Sürüm Paketleri',
-      recommendedKoonTag: 'Kōon OS / Fedora',
+      primaryBadgePortable: 'Kōon OS / Taşınabilir',
+      primaryBadgeUniversal: 'Kōon OS / Evrensel',
       viewGithub: 'GitHub Deposu',
       openRelease: 'Sürüm Sayfası',
       releaseNotesShow: 'Sürüm Notları',
@@ -1149,12 +1167,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       statsDirect: 'Doğrudan Paket İndirme',
       statsRust: '%100 Rust ve PipeWire Hazır',
       formats: {
-        rpm: { badge: '.rpm', label: 'Fedora · Kōon OS' },
-        deb: { badge: '.deb', label: 'Debian · Ubuntu' },
+        rpm: { badge: '.rpm', label: 'Fedora / RHEL (RPM)' },
+        deb: { badge: '.deb', label: 'Debian / Ubuntu' },
         'pkg.tar.zst': { badge: '.pkg.tar.zst', label: 'Arch Linux' },
         pkgbuild: { badge: 'PKGBUILD', label: 'Arch Derleme' },
-        appimage: { badge: '.AppImage', label: 'Evrensel Linux' },
-        'tar.gz': { badge: '.tar.gz', label: 'Linux Arşivi' },
+        appimage: { badge: '.AppImage', label: 'AppImage (Kōon OS / Evrensel)' },
+        'tar.gz': { badge: '.tar.gz', label: 'Linux Tarball (Kōon OS / Taşınabilir)' },
         exe: { badge: '.exe', label: 'Windows' },
         msi: { badge: '.msi', label: 'Windows MSI' },
         dmg: { badge: '.dmg', label: 'macOS' },
@@ -1182,6 +1200,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             'Rust, Chromium Embedded Framework (CEF) ve Slint UI ile geliştirilmiş yüksek performanslı Linux tarayıcısı; 144Hz OSR işleme, yerel WebHID, MPRIS2 medya kontrolleri, reklam/izleyici kalkanı ve uygulama modu sunar.',
         },
       },
+    },
+    appsTeaser: {
+      eyebrow: 'Ekosistem ve Yerel Uygulamalar',
+      title: 'Her yerde çalışmaya hazır yerel Rust masaüstü uygulamaları',
+      summary:
+        'Neiro, Nocturne, koondsp ve Prism’i keşfedin—Hi-Res ses, PipeWire DSP ve 144Hz web deneyimi için hızlı ve taşınabilir Rust uygulamaları.',
+      cta: 'Uygulamaları Keşfet ve İndir',
+      badge: 'Taşınabilir · Kōon OS Yerel',
     },
     footer: {
       tagline:
