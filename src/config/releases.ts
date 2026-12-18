@@ -74,7 +74,6 @@ export const EDITION_DOWNLOADS: EditionDownload[] = [
     size: null,
     sha256: null,
     arch: 'x86_64',
-    recommended: true,
     accent: 'cyan',
     imageRef: 'ghcr.io/egehansimarikk/koon-os-shell:latest',
   },
