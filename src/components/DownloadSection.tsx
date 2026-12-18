@@ -148,6 +148,11 @@ export function DownloadSection({
                       {t.recommendedBadge}
                     </span>
                   )}
+                  {!edition.recommended && (
+                    <span className="hidden rounded-full border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-200 sm:inline-flex">
+                      {t.earlyBadge}
+                    </span>
+                  )}
                   {meta.status === 'checking' && (
                     <Loader2 className="h-3 w-3 animate-spin text-zinc-400" />
                   )}
@@ -185,6 +190,11 @@ export function DownloadSection({
                 {activeEdition.recommended && (
                   <span className="rounded-full border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-200">
                     {t.recommendedBadge}
+                  </span>
+                )}
+                {!activeEdition.recommended && (
+                  <span className="rounded-full border border-amber-400/35 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
+                    {t.earlyBadge}
                   </span>
                 )}
               </div>

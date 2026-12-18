@@ -77,6 +77,7 @@ export interface Translations {
     highlightsLabel: string;
     downloadEditionCta: string;
     recommendedTag: string;
+    earlyTag: string;
     kdeThemesLabel: string;
     kdeThemes: Record<KdeThemeId, string>;
     items: Record<EditionId, EditionCopy>;
@@ -157,6 +158,7 @@ export interface Translations {
     singleIsoBannerTitle: string;
     singleIsoBannerDesc: string;
     recommendedBadge: string;
+    earlyBadge: string;
     selectedBadge: string;
     checkingStatus: string;
     buildingSoonStatus: string;
@@ -335,6 +337,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       highlightsLabel: 'Included Highlights',
       downloadEditionCta: 'Download {edition} ISO',
       recommendedTag: 'Flagship',
+      earlyTag: 'Early Dev',
       kdeThemesLabel: 'Built-in KDE Themes',
       kdeThemes: {
         'koon-dark': 'Kōon Dark',
@@ -588,6 +591,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       singleIsoBannerDesc:
         'Every download is a full, unsplit bootable .iso image with live size and availability verified straight from our download server.',
       recommendedBadge: 'Recommended',
+      earlyBadge: 'Early Development',
       selectedBadge: 'Selected',
       checkingStatus: 'Checking...',
       buildingSoonStatus: 'Building / Soon',
@@ -814,6 +818,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       highlightsLabel: 'Öne Çıkanlar',
       downloadEditionCta: '{edition} ISO İndir',
       recommendedTag: 'Amiral Gemisi',
+      earlyTag: 'Erken Geliştirme',
       kdeThemesLabel: 'Dahili KDE Temaları',
       kdeThemes: {
         'koon-dark': 'Kōon Dark',
@@ -1067,6 +1072,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       singleIsoBannerDesc:
         'Her indirme bağlantısı eksiksiz, bölünmemiş ve doğrudan önyüklenebilir bir .iso dosyasıdır; dosya boyutu ve erişilebilirlik sunucudan canlı doğrulanır.',
       recommendedBadge: 'Önerilen',
+      earlyBadge: 'Erken Geliştirme',
       selectedBadge: 'Seçili',
       checkingStatus: 'Kontrol ediliyor...',
       buildingSoonStatus: 'Derleniyor / Yakında',

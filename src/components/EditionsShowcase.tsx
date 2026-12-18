@@ -131,6 +131,11 @@ export function EditionsShowcase({
                     {t.recommendedTag}
                   </span>
                 )}
+                {id !== 'kde' && (
+                  <span className="hidden shrink-0 rounded-full border border-amber-400/25 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-200 sm:inline-flex">
+                    {t.earlyTag}
+                  </span>
+                )}
               </button>
             );
           })}
