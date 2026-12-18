@@ -10,6 +10,7 @@ import { Navbar, type AppRoute } from './components/Navbar';
 import { NotFound } from './components/NotFound';
 import type { EditionId } from './config/releases';
 import { useIsoMetadata } from './hooks/useIsoMetadata';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import { useLatestRelease } from './hooks/useLatestRelease';
 import { TRANSLATIONS, type Language } from './i18n/translations';
 
@@ -78,6 +79,8 @@ export function App() {
     }
   }, [lang]);
 
+  useScrollReveal(route);
+
   const t = TRANSLATIONS[lang];
 
   function handleNavigate(target: AppRoute, hash?: string) {
@@ -96,7 +99,7 @@ export function App() {
     setRoute(target);
 
     if (!hash || hash === 'top') {
-      window.scrollTo({ top: 0, behavior: switchingRoute ? 'auto' : 'smooth' });
+      window.scrollTo({ top: 0, behavior: switchingRoute ? 'instant' : 'smooth' });
       return;
     }
 

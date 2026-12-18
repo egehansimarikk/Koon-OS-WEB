@@ -7,7 +7,7 @@ export function NotFound({ lang, onHome }: NotFoundProps) {
   const tr = lang === 'tr';
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-6 text-center">
-      <p className="font-mono text-sm text-indigo-400">404</p>
+      <p className="animate-float font-display text-7xl font-extrabold text-indigo-400/90">404</p>
       <h1 className="mt-3 font-display text-4xl font-bold text-zinc-100">
         {tr ? 'Sayfa bulunamadı' : 'Page not found'}
       </h1>
