@@ -7,6 +7,7 @@ import { EditionsShowcase } from './components/EditionsShowcase';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar, type AppRoute } from './components/Navbar';
+import { NotFound } from './components/NotFound';
 import type { EditionId } from './config/releases';
 import { useIsoMetadata } from './hooks/useIsoMetadata';
 import { useLatestRelease } from './hooks/useLatestRelease';
@@ -16,7 +17,9 @@ const LANG_STORAGE_KEY = 'koon_os_lang';
 
 function getRouteFromLocation(): AppRoute {
   const path = window.location.pathname;
-  return path === '/apps' || path.startsWith('/apps/') ? '/apps' : '/';
+  if (path === '/apps' || path.startsWith('/apps/')) return '/apps';
+  if (path === '/' || path === '/index.html') return '/';
+  return '/404';
 }
 
 export function App() {
@@ -49,6 +52,8 @@ export function App() {
         lang === 'tr'
           ? 'Uygulamalar — Kōon OS Ekosistemi'
           : 'Apps — Kōon OS Ecosystem';
+    } else if (route === '/404') {
+      document.title = lang === 'tr' ? '404 — Sayfa bulunamadı' : '404 — Page not found';
     } else {
       document.title = 'Kōon OS — Atomic, Immutable Fedora bootc Linux';
     }
@@ -129,7 +134,9 @@ export function App() {
           t={t.nav}
         />
 
-        {route === '/apps' ? (
+        {route === '/404' ? (
+          <NotFound lang={lang} onHome={() => handleNavigate('/')} />
+        ) : route === '/apps' ? (
           <AppsPage
             t={t.apps}
             lang={lang}

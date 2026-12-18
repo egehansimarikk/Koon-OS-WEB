@@ -84,7 +84,7 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
                       Wayland
                     </span>
                   </div>
-                  <div className="mt-1 truncate font-mono text-[11px] text-cyan-200/80">
+                  <div className="mt-1 break-words font-mono text-[11px] text-cyan-200/80">
                     {t.bootc.stackLayers.desktopMeta}
                   </div>
                 </div>
@@ -118,7 +118,7 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
                       {RELEASE_CONFIG.kernel}
                     </span>
                   </div>
-                  <div className="mt-1 truncate font-mono text-[11px] text-indigo-200/85">
+                  <div className="mt-1 break-words font-mono text-[11px] text-indigo-200/85">
                     {t.bootc.stackLayers.kernelMeta}
                   </div>
                 </div>
@@ -152,7 +152,7 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
                       {t.bootc.verifiedLabel}
                     </span>
                   </div>
-                  <div className="mt-1 truncate font-mono text-[11px] text-emerald-200/85">
+                  <div className="mt-1 break-words font-mono text-[11px] text-emerald-200/85">
                     {t.bootc.stackLayers.baseMeta}
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
                   </span>
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                 </div>
-                <div className="mt-1.5 truncate font-mono text-[11px] text-zinc-100">
+                <div className="mt-1.5 break-words font-mono text-[11px] text-zinc-100">
                   slot-0 · :latest
                 </div>
               </div>
@@ -179,7 +179,7 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
                   <span className="font-semibold text-zinc-300">{t.bootc.rollbackSlot}</span>
                   <RotateCcw className="h-3.5 w-3.5 text-cyan-400" />
                 </div>
-                <div className="mt-1.5 truncate font-mono text-[11px] text-cyan-300">
+                <div className="mt-1.5 break-words font-mono text-[11px] text-cyan-300">
                   {t.bootc.instantLabel}
                 </div>
               </div>
@@ -236,7 +236,7 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
                         <span className="h-2 w-2 rounded-full bg-amber-400/75" />
                         <span className="h-2 w-2 rounded-full bg-emerald-400/75" />
                       </div>
-                      <span className="truncate font-mono text-[11px] text-zinc-400">
+                      <span className="break-words font-mono text-[11px] text-zinc-400">
                         {selectedRecipe.desc}
                       </span>
                     </div>
@@ -296,9 +296,9 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
 
             {/* Glowing Parametric EQ Frequency-Response SVG */}
             <div className="relative mt-5 overflow-hidden rounded-xl border border-white/10 bg-[#07090E]/95 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-4">
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] text-zinc-400">
-                <span className="text-cyan-300">{t.browserAudio.dspCurveLabel}</span>
-                <span>20 Hz – 20 kHz · 48 / 192 kHz</span>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 font-mono text-[10px] text-zinc-400">
+                <span className="whitespace-nowrap text-cyan-300">{t.browserAudio.dspCurveLabel}</span>
+                <span className="whitespace-nowrap">20 Hz – 20 kHz · 48 / 192 kHz</span>
               </div>
               <svg
                 viewBox="0 0 640 150"
@@ -525,7 +525,7 @@ export function BentoFeatures({ t }: BentoFeaturesProps) {
                 >
                   <div className="min-w-0">
                     <div className="truncate text-xs font-semibold text-white">{row.vendor}</div>
-                    <div className="mt-0.5 truncate font-mono text-[11px] text-zinc-400">
+                    <div className="mt-0.5 break-words font-mono text-[11px] text-zinc-400">
                       {row.driver}
                     </div>
                   </div>

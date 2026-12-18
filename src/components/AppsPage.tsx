@@ -251,7 +251,7 @@ function AppEcosystemCard({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 whitespace-nowrap">
             {app.koonNative && (
               <span className="inline-flex items-center gap-1 rounded-full border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-semibold text-indigo-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
                 <Sparkles className="h-3 w-3 text-indigo-300" />

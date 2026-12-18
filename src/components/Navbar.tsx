@@ -4,7 +4,7 @@ import { RELEASE_CONFIG } from '../config/releases';
 import type { Language, Translations } from '../i18n/translations';
 import { KoonLogo } from './KoonLogo';
 
-export type AppRoute = '/' | '/apps';
+export type AppRoute = '/' | '/apps' | '/404';
 
 interface NavbarProps {
   currentPath: AppRoute;

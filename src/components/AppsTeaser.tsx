@@ -83,7 +83,7 @@ function TeaserAppTile({
         <div className="truncate font-display text-sm font-bold text-white transition-colors group-hover:text-cyan-200">
           {app.name}
         </div>
-        <div className="truncate text-xs text-zinc-400">{category}</div>
+        <div className="break-words text-xs text-zinc-400">{category}</div>
       </div>
 
       <ArrowRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-cyan-300" />

@@ -296,7 +296,7 @@ export function DownloadSection({
                     <>
                       <code
                         title={activeMeta.sha256}
-                        className="min-w-0 flex-1 truncate font-mono text-xs text-zinc-200"
+                        className="min-w-0 flex-1 break-all font-mono text-xs text-zinc-200"
                       >
                         {activeMeta.sha256}
                       </code>
@@ -326,7 +326,7 @@ export function DownloadSection({
                 <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/65 px-3 py-1.5">
                   <code
                     title={bootcSwitchCmd}
-                    className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-cyan-300"
+                    className="min-w-0 flex-1 break-all font-mono text-[11.5px] text-cyan-300"
                   >
                     {bootcSwitchCmd}
                   </code>
@@ -475,7 +475,7 @@ export function DownloadSection({
                         {t.steps.flash.fmwFlatpakLabel}
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <code className="min-w-0 flex-1 truncate font-mono text-[10.5px] text-cyan-300">
+                        <code className="min-w-0 flex-1 break-all font-mono text-[10.5px] text-cyan-300">
                           {FMW_FLATPAK_CMD}
                         </code>
                         <CopyButton
@@ -562,7 +562,7 @@ export function DownloadSection({
                         <span className="mr-1.5 text-zinc-600 select-none">$</span>
                         {item.cmd}
                       </div>
-                      <div className="truncate text-[10px] text-zinc-400">{item.label}</div>
+                      <div className="break-words text-[10px] text-zinc-400">{item.label}</div>
                     </div>
                     <CopyButton
                       text={item.cmd}

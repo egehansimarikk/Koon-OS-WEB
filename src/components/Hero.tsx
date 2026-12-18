@@ -149,7 +149,7 @@ export function Hero({ t, release }: HeroProps) {
                       <div className="truncate font-display text-sm font-bold text-white">
                         {item.label}
                       </div>
-                      <div className="mt-0.5 truncate font-mono text-[11px] text-zinc-400">
+                      <div className="mt-0.5 break-words font-mono text-[11px] text-zinc-400">
                         {item.detail}
                       </div>
                     </div>
