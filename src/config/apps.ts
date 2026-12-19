@@ -1,6 +1,12 @@
-export type AppId = 'Neiro' | 'Nocturne' | 'koondsp' | 'Prism';
+export type AppId =
+  | 'Neiro'
+  | 'Nocturne'
+  | 'koondsp'
+  | 'Prism'
+  | 'Koon_Notes'
+  | 'Koon-Store';
 
-export type AppAccent = 'indigo' | 'violet' | 'emerald' | 'cyan';
+export type AppAccent = 'indigo' | 'violet' | 'emerald' | 'cyan' | 'sky' | 'amber';
 
 export type PackageFormat =
   | 'rpm'
@@ -16,7 +22,7 @@ export type PackageFormat =
 
 export type PackagePlatform = 'linux' | 'windows' | 'macos' | 'other';
 
-export type AppIconType = 'music' | 'disc' | 'sliders' | 'globe';
+export type AppIconType = 'music' | 'disc' | 'sliders' | 'globe' | 'file-text' | 'shopping-bag';
 
 export interface AppCatalogItem {
   id: AppId;
@@ -76,5 +82,27 @@ export const APP_CATALOG: AppCatalogItem[] = [
     iconUrl: '/apps/prism.svg',
     koonNative: true,
     techTags: ['Rust', 'CEF', 'Slint', '144Hz'],
+  },
+  {
+    id: 'Koon_Notes',
+    name: 'Kōon Notes',
+    repoUrl: 'https://github.com/egehansimarikk/Koon_Notes',
+    releasesUrl: 'https://github.com/egehansimarikk/Koon_Notes/releases/latest',
+    accent: 'sky',
+    icon: 'file-text',
+    iconUrl: '/apps/koon-notes.svg',
+    koonNative: true,
+    techTags: ['Rust', 'Slint', 'Markdown', 'Material You'],
+  },
+  {
+    id: 'Koon-Store',
+    name: 'Kōon Store',
+    repoUrl: 'https://github.com/egehansimarikk/Koon-Store',
+    releasesUrl: 'https://github.com/egehansimarikk/Koon-Store/releases/latest',
+    accent: 'amber',
+    icon: 'shopping-bag',
+    iconUrl: '/apps/koon-store.svg',
+    koonNative: true,
+    techTags: ['Rust', 'Slint', 'Flathub', 'Material You'],
   },
 ];

@@ -667,7 +667,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       eyebrow: 'Kōon Ecosystem',
       title: 'Native Rust Desktop Apps',
       subtitle:
-        'Purpose-built audio, DSP, and web applications engineered in Rust for Kōon OS and modern Linux distributions—with direct release packages synced automatically.',
+        'Purpose-built audio, DSP, web, productivity, and software center applications engineered in Rust for Kōon OS and modern Linux distributions—with direct release packages synced automatically.',
       backToHome: 'Back to Kōon OS',
       koonNativeBadge: 'Kōon OS Native',
       downloadPrimary: 'Download {format}',
@@ -688,7 +688,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       fallbackReleasesBtn: 'Download from GitHub Releases',
       cachedNotice: 'Showing cached release snapshot',
       noAssetsNote: 'No packaged binaries attached to this release.',
-      statsApps: '4 Native Apps',
+      statsApps: '6 Native Apps',
       statsDirect: 'Direct Release Binaries',
       statsRust: '100% Rust & PipeWire Ready',
       formats: {
@@ -724,13 +724,23 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           description:
             'High-performance Linux browser built in Rust with Chromium Embedded Framework (CEF) and Slint UI—featuring 144Hz OSR rendering, native WebHID, MPRIS2 controls, ad/tracker shield, and app mode.',
         },
+        Koon_Notes: {
+          category: 'Markdown Note-Taking',
+          description:
+            'Fast, lightweight Markdown note-taking app built with Rust, Slint, and Material You 3 for Kōon OS and Linux—crafted for distraction-free writing and instant startup.',
+        },
+        'Koon-Store': {
+          category: 'Software Center · Flathub',
+          description:
+            'Fast, modern software center for Kōon OS and Linux—browse and install native Kōon apps and Flathub packages in one place, built with Rust, Slint, and Material You 3.',
+        },
       },
     },
     appsTeaser: {
       eyebrow: 'Ecosystem & Native Apps',
       title: 'Native Rust desktop apps, ready to run anywhere',
       summary:
-        'Explore Neiro, Nocturne, koondsp, and Prism—fast, portable Rust apps crafted for Hi-Res audio, PipeWire DSP, and 144Hz browsing.',
+        'Explore Neiro, Nocturne, koondsp, Prism, Kōon Notes, and Kōon Store—fast, portable Rust apps crafted for Hi-Res audio, PipeWire DSP, 144Hz browsing, notes, and software discovery.',
       cta: 'Explore & Download Apps',
       badge: 'Portable · Kōon OS Native',
     },
@@ -1148,7 +1158,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       eyebrow: 'Kōon Ekosistemi',
       title: 'Yerel Rust Masaüstü Uygulamaları',
       subtitle:
-        'Kōon OS ve modern Linux dağıtımları için Rust ile geliştirilmiş ses, DSP ve web uygulamaları—en güncel sürüm paketlerini doğrudan buradan indirin.',
+        'Kōon OS ve modern Linux dağıtımları için Rust ile geliştirilmiş ses, DSP, web, not ve yazılım merkezi uygulamaları—en güncel sürüm paketlerini doğrudan buradan indirin.',
       backToHome: 'Kōon OS Ana Sayfası',
       koonNativeBadge: 'Kōon OS Yerel',
       downloadPrimary: '{format} İndir',
@@ -1169,7 +1179,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       fallbackReleasesBtn: 'GitHub Sürümlerinden İndir',
       cachedNotice: 'Önbelleğe alınmış sürüm bilgisi gösteriliyor',
       noAssetsNote: 'Bu sürümde paket dosyası bulunamadı.',
-      statsApps: '4 Yerel Uygulama',
+      statsApps: '6 Yerel Uygulama',
       statsDirect: 'Doğrudan Paket İndirme',
       statsRust: '%100 Rust ve PipeWire Hazır',
       formats: {
@@ -1205,13 +1215,23 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           description:
             'Rust, Chromium Embedded Framework (CEF) ve Slint UI ile geliştirilmiş yüksek performanslı Linux tarayıcısı; 144Hz OSR işleme, yerel WebHID, MPRIS2 medya kontrolleri, reklam/izleyici kalkanı ve uygulama modu sunar.',
         },
+        Koon_Notes: {
+          category: 'Markdown Not Uygulaması',
+          description:
+            'Kōon OS ve Linux için Rust, Slint ve Material You 3 ile geliştirilmiş hızlı, hafif Markdown not alma uygulaması; sade arayüz ve anlık açılışla odaklanmış yazma deneyimi sunar.',
+        },
+        'Koon-Store': {
+          category: 'Yazılım Merkezi · Flathub',
+          description:
+            'Kōon OS ve Linux için Rust, Slint ve Material You 3 ile geliştirilmiş hızlı ve modern yazılım merkezi; yerel Kōon uygulamalarını ve Flathub paketlerini tek yerden keşfedip kurun.',
+        },
       },
     },
     appsTeaser: {
       eyebrow: 'Ekosistem ve Yerel Uygulamalar',
       title: 'Her yerde çalışmaya hazır yerel Rust masaüstü uygulamaları',
       summary:
-        'Neiro, Nocturne, koondsp ve Prism’i keşfedin—Hi-Res ses, PipeWire DSP ve 144Hz web deneyimi için hızlı ve taşınabilir Rust uygulamaları.',
+        'Neiro, Nocturne, koondsp, Prism, Kōon Notes ve Kōon Store’u keşfedin—Hi-Res ses, PipeWire DSP, 144Hz web, not alma ve yazılım keşfi için hızlı ve taşınabilir Rust uygulamaları.',
       cta: 'Uygulamaları Keşfet ve İndir',
       badge: 'Taşınabilir · Kōon OS Yerel',
     },

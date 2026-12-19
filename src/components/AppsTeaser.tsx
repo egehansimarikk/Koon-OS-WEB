@@ -2,9 +2,11 @@ import { useState, type MouseEvent } from 'react';
 import {
   ArrowRight,
   Disc3,
+  FileText,
   Globe,
   Layers,
   Music,
+  ShoppingBag,
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
@@ -27,6 +29,8 @@ const ACCENT_ICON_BOX: Record<AppAccent, string> = {
   violet: 'border-violet-400/35 bg-violet-500/15 text-violet-300',
   emerald: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300',
   cyan: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-300',
+  sky: 'border-sky-400/35 bg-sky-500/15 text-sky-300',
+  amber: 'border-amber-400/35 bg-amber-500/15 text-amber-300',
 };
 
 function renderFallbackIcon(icon: AppIconType) {
@@ -39,6 +43,10 @@ function renderFallbackIcon(icon: AppIconType) {
       return <SlidersHorizontal className="h-5 w-5" />;
     case 'globe':
       return <Globe className="h-5 w-5" />;
+    case 'file-text':
+      return <FileText className="h-5 w-5" />;
+    case 'shopping-bag':
+      return <ShoppingBag className="h-5 w-5" />;
   }
 }
 
@@ -147,7 +155,7 @@ export function AppsTeaser({ t, appItems, onNavigateApps }: AppsTeaserProps) {
             </a>
           </div>
 
-          <div className="relative mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {APP_CATALOG.map((app) => (
               <TeaserAppTile
                 key={app.id}

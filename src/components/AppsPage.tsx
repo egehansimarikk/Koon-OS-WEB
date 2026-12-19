@@ -8,12 +8,14 @@ import {
   Cpu,
   Disc3,
   Download,
+  FileText,
   Globe,
   Layers,
   Loader2,
   Music,
   Package,
   RefreshCw,
+  ShoppingBag,
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
@@ -39,6 +41,8 @@ const ACCENT_CARD_BORDER: Record<AppAccent, string> = {
   violet: 'hover:border-violet-400/45',
   emerald: 'hover:border-emerald-400/45',
   cyan: 'hover:border-cyan-400/45',
+  sky: 'hover:border-sky-400/45',
+  amber: 'hover:border-amber-400/45',
 };
 
 const ACCENT_GLOW_ORB: Record<AppAccent, string> = {
@@ -46,6 +50,8 @@ const ACCENT_GLOW_ORB: Record<AppAccent, string> = {
   violet: 'bg-violet-500/14',
   emerald: 'bg-emerald-500/14',
   cyan: 'bg-cyan-500/14',
+  sky: 'bg-sky-500/14',
+  amber: 'bg-amber-500/14',
 };
 
 const ACCENT_ICON_BOX: Record<AppAccent, string> = {
@@ -53,6 +59,8 @@ const ACCENT_ICON_BOX: Record<AppAccent, string> = {
   violet: 'border-violet-400/35 bg-violet-500/15 text-violet-300',
   emerald: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300',
   cyan: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-300',
+  sky: 'border-sky-400/35 bg-sky-500/15 text-sky-300',
+  amber: 'border-amber-400/35 bg-amber-500/15 text-amber-300',
 };
 
 const FORMAT_PRIORITY: Record<PackageFormat, number> = {
@@ -91,6 +99,10 @@ function renderAppIcon(icon: AppIconType) {
       return <SlidersHorizontal className="h-5 w-5" />;
     case 'globe':
       return <Globe className="h-5 w-5" />;
+    case 'file-text':
+      return <FileText className="h-5 w-5" />;
+    case 'shopping-bag':
+      return <ShoppingBag className="h-5 w-5" />;
   }
 }
 
