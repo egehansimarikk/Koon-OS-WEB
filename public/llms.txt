@@ -16,7 +16,7 @@ Configured fallback release version in this repository: `v1.2.2.9` (synced dynam
 ## Core Architecture & Security
 
 - **Base System**: `Fedora 45 bootc` immutable root filesystem delivered as signed, read-only OCI container images (`x86_64`).
-- **Kernel**: Layered Linux kernel `6.13+` (`6.13-koon.fc45.x86_64`).
+- **Kernel**: Layered Linux kernel `7.3+` (`7.3.8-300.koon.fc45.x86_64`).
 - **Atomic Updates & Rollbacks**: Non-destructive OCI deployment slots staged via Kōon Hub GUI or `ujust koon-update`. Previous deployments are preserved and can be reverted via Kōon Hub, GRUB, or `ujust koon-rollback`.
 - **Secure Boot (MOK)**: Supported via `ujust koon-secureboot` or Kōon Hub; when prompted for MOK enrollment on first boot, use password `koonos`.
 

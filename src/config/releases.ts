@@ -21,10 +21,14 @@ export interface EditionDownload {
   imageRef: string;
 }
 
+const KERNEL_SERIES = '7.3';
+
 export const RELEASE_CONFIG = {
   version: 'v1.2.2.9',
   fedoraBase: 'Fedora 45 bootc',
-  kernel: '6.13+',
+  kernelSeries: KERNEL_SERIES,
+  kernel: `${KERNEL_SERIES}+`,
+  kernelRelease: '7.3.8-300.koon.fc45.x86_64',
   githubOwner: 'egehansimarikk',
   githubRepo: 'koon-os',
   authorHandle: 'egehansimarikk',

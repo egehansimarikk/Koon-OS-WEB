@@ -1,5 +1,5 @@
 import type { AppId, PackageFormat } from '../config/apps';
-import type { EditionId, KdeThemeId } from '../config/releases';
+import { RELEASE_CONFIG, type EditionId, type KdeThemeId } from '../config/releases';
 
 export type Language = 'en' | 'tr';
 
@@ -308,7 +308,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       specStrip: {
         baseLabel: 'Fedora 45 bootc',
         baseDetail: 'Immutable OCI Core',
-        kernelLabel: '6.13 Kōon Kernel',
+        kernelLabel: `${RELEASE_CONFIG.kernelSeries} Kōon Kernel`,
         kernelDetail: 'BORE · 1000Hz · NTSYNC',
         audioLabel: 'PipeWire · Kōon DSP',
         audioDetail: '48 kHz · 44.1–192 kHz',
@@ -446,7 +446,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desktopTitle: 'Desktop Layer',
           desktopMeta: 'KDE · Kōon Shell · GNOME · COSMIC',
           kernelTitle: 'Kōon Kernel',
-          kernelMeta: '6.13 · BORE · 1000Hz · NTSYNC',
+          kernelMeta: `${RELEASE_CONFIG.kernelSeries} · BORE · 1000Hz · NTSYNC`,
           baseTitle: 'Fedora 45 Base',
           baseMeta: 'Signed Read-Only OCI Root',
           rollbackBadge: 'Instant Rollback',
@@ -501,7 +501,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         outputs: {
           'ujust koon-update': [
             'Pulling OCI deltas from ghcr.io/egehansimarikk/koon-os-kde:latest',
-            'Verifying ostree commit signature & layered kernel 6.13...',
+            `Verifying ostree commit signature & layered kernel ${RELEASE_CONFIG.kernelSeries}...`,
             'Staged deployment slot #0 — previous slot preserved for ujust koon-rollback.',
           ],
           'ujust koon-secureboot': [
@@ -799,7 +799,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       specStrip: {
         baseLabel: 'Fedora 45 bootc',
         baseDetail: 'Değişmez OCI Çekirdeği',
-        kernelLabel: '6.13 Kōon Çekirdeği',
+        kernelLabel: `${RELEASE_CONFIG.kernelSeries} Kōon Çekirdeği`,
         kernelDetail: 'BORE · 1000Hz · NTSYNC',
         audioLabel: 'PipeWire · Kōon DSP',
         audioDetail: '48 kHz · 44.1–192 kHz',
@@ -937,7 +937,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           desktopTitle: 'Masaüstü Katmanı',
           desktopMeta: 'KDE · Kōon Shell · GNOME · COSMIC',
           kernelTitle: 'Kōon Çekirdeği',
-          kernelMeta: '6.13 · BORE · 1000Hz · NTSYNC',
+          kernelMeta: `${RELEASE_CONFIG.kernelSeries} · BORE · 1000Hz · NTSYNC`,
           baseTitle: 'Fedora 45 Tabanı',
           baseMeta: 'İmzalı Salt Okunur OCI Kök',
           rollbackBadge: 'Anında Geri Alma',
@@ -992,7 +992,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         outputs: {
           'ujust koon-update': [
             'ghcr.io/egehansimarikk/koon-os-kde:latest adresinden OCI farkları çekiliyor',
-            'ostree imzası ve katmanlı 6.13 çekirdeği doğrulanıyor...',
+            `ostree imzası ve katmanlı ${RELEASE_CONFIG.kernelSeries} çekirdeği doğrulanıyor...`,
             'Yuva #0 hazırlandı — önceki yuva ujust koon-rollback için korundu.',
           ],
           'ujust koon-secureboot': [

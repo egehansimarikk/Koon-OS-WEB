@@ -13,6 +13,7 @@ import {
 import {
   EDITION_SCREENSHOTS,
   KDE_THEMES,
+  RELEASE_CONFIG,
   type EditionId,
   type KdeThemeId,
 } from '../config/releases';
@@ -478,7 +479,7 @@ export function EditionsShowcase({
                             </div>
                             <div className="mt-3 font-mono text-[10px] text-zinc-400">
                               <div className="text-violet-300">$ uname -r</div>
-                              <div className="mt-1">6.13-koon.fc45.x86_64</div>
+                              <div className="mt-1">{RELEASE_CONFIG.kernelRelease}</div>
                               <div className="mt-2 text-emerald-300">Rust DE · Memory Safe</div>
                             </div>
                           </div>
