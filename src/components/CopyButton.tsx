@@ -1,26 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
 interface CopyButtonProps {
   text: string;
-  label?: string;
-  copiedLabel?: string;
-  className?: string;
+  label: string;
+  copiedLabel: string;
   iconOnly?: boolean;
-  touchFriendly?: boolean;
-  showCopiedText?: boolean;
 }
 
-export function CopyButton({
-  text,
-  label = 'Copy',
-  copiedLabel = 'Copied',
-  className = '',
-  iconOnly = false,
-  touchFriendly = false,
-  showCopiedText = true,
-}: CopyButtonProps) {
+export function CopyButton({ text, label, copiedLabel, iconOnly = false }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   async function handleCopy() {
     try {
@@ -38,31 +30,23 @@ export function CopyButton({
     }
 
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1800);
   }
 
-  const showText = !iconOnly || (copied && showCopiedText);
+  const Icon = copied ? Check : Copy;
+  const currentLabel = copied ? copiedLabel : label;
 
   return (
     <button
       type="button"
       onClick={() => void handleCopy()}
-      aria-label={copied ? copiedLabel : label}
-      title={copied ? copiedLabel : label}
-      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer ${
-        touchFriendly ? 'min-h-[40px] min-w-[40px] px-2.5 py-1.5 sm:min-h-[42px] sm:min-w-[42px] sm:px-3' : 'px-2.5 py-1.5'
-      } ${
-        copied
-          ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_-4px_rgba(16,185,129,0.45)]'
-          : 'border-white/10 bg-white/[0.04] text-zinc-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-white/25 hover:bg-white/[0.09] hover:text-white'
-      } ${className}`}
+      aria-label={currentLabel}
+      title={currentLabel}
+      className={`btn btn-tonal min-h-10 shrink-0 text-sm ${iconOnly ? 'w-10 p-0' : 'px-4 py-2'}`}
     >
-      {copied ? (
-        <Check className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
-      ) : (
-        <Copy className="h-3.5 w-3.5 shrink-0" />
-      )}
-      {showText && <span>{copied ? copiedLabel : label}</span>}
+      <Icon className="size-4 shrink-0" aria-hidden="true" />
+      {!iconOnly && <span>{currentLabel}</span>}
     </button>
   );
 }

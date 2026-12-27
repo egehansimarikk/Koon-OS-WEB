@@ -8,9 +8,9 @@ const html = readFileSync('dist/index.html', 'utf8');
 const routes = [
   {
     path: '/apps',
-    title: 'Apps — Kōon OS Ecosystem',
+    title: 'Apps | Kōon OS',
     description:
-      'Official Kōon OS apps: KoonDSP, Neiro, Prism and Nocturne — portable, Flatpak-friendly tools built for the Kōon desktop.',
+      'The apps we write for Kōon OS: Neiro, Nocturne, Kōon DSP, Prism, Kōon Notes and Kōon Store. Packages for Fedora, Debian, Arch and other distributions.',
   },
 ];
 

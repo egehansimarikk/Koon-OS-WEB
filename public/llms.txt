@@ -1,8 +1,8 @@
 # Kōon OS
 
-> Kōon OS is an immutable, Fedora 45 bootc-based Linux distribution (`x86_64`) built for zero-terminal daily control via Kōon Hub, atomic OCI updates, instant rollbacks, and four curated Wayland desktop editions.
+> Kōon OS is an immutable, Fedora 45 bootc-based Linux distribution (`x86_64`) for daily desktop use, with atomic updates, rollbacks, a custom kernel, a system-wide PipeWire equalizer and four Wayland desktop editions.
 
-Configured fallback release version in this repository: `v1.2.2.9` (synced dynamically at runtime with GitHub Releases and the download manifest). The web portal supports English (`en`) and Turkish (`tr`), matching Kōon Hub's native EN/TR interface.
+Configured fallback release version in this repository: `v1.2.3.1` (synced dynamically at runtime with GitHub Releases and the download manifest). The web portal supports English (`en`) and Turkish (`tr`), matching Kōon Hub's native EN/TR interface.
 
 ## Official Links
 
@@ -16,24 +16,25 @@ Configured fallback release version in this repository: `v1.2.2.9` (synced dynam
 ## Core Architecture & Security
 
 - **Base System**: `Fedora 45 bootc` immutable root filesystem delivered as signed, read-only OCI container images (`x86_64`).
-- **Kernel**: Layered Linux kernel `7.3+` (`7.3.8-300.koon.fc45.x86_64`).
+- **Kernel**: `koon-kernel` `7.3.9` (`7.3.9-300.koon.fc45.x86_64`): Fedora's kernel with the BORE scheduler, a 1000 Hz tick, full preemption, NTSYNC and `sched_ext`.
 - **Atomic Updates & Rollbacks**: Non-destructive OCI deployment slots staged via Kōon Hub GUI or `ujust koon-update`. Previous deployments are preserved and can be reverted via Kōon Hub, GRUB, or `ujust koon-rollback`.
 - **Secure Boot (MOK)**: Supported via `ujust koon-secureboot` or Kōon Hub; when prompted for MOK enrollment on first boot, use password `koonos`.
 
 ## Desktop Editions & Direct ISO Downloads
 
-Every edition ships as a single, unsplit `x86_64` `.iso` image with the immutable Fedora 45 bootc core, Kōon Hub, Kōon Browser (WebHID ready), PipeWire audio tuning, and optional `ujust` recipes.
+Every edition ships as a single, unsplit `x86_64` `.iso` image with the immutable Fedora 45 bootc core, Kōon Hub, Kōon Store, Kōon DSP, the Prism browser (WebHID ready), PipeWire audio tuning, and optional `ujust` recipes.
 
-- [KDE Edition (Flagship / Recommended)](https://koon-os.duckdns.org/downloads/koon-os-kde-x86_64.iso): Built on Fedora Kinoite with KDE Plasma 6 (Wayland), Plasma Login Manager, and a first-boot Welcome window. Includes 4 built-in themes: `Kōon Dark` (`#0b0e17` + `#38bdf8`), `Deepin Dark`, `macOS 26 Dark`, and `macOS 26 Light` (MacTahoe Kvantum + Crystal Dock). Target hardware: 4 GB+ RAM, Vulkan/OpenGL 3.3+ GPU. OCI ref: `ghcr.io/egehansimarikk/koon-os-kde:latest` (`koon-os-kde-x86_64.iso`).
-- [Shell Edition / Kōon Shell (Early Development)](https://koon-os.duckdns.org/downloads/koon-os-koon-shell-x86_64.iso): Custom Rust-written `koon-shell` desktop running on the Wayfire Wayland compositor with `greetd` kiosk greeter, `kitty` terminal, and Nautilus—with zero KDE or GNOME session overhead. Ships the complete `koon-apps` suite (`Hub`, `Performance`, `Audio`, `Capture`, `Clipboard`, `Wallpapers`). Target hardware: 2 GB+ RAM. OCI ref: `ghcr.io/egehansimarikk/koon-os-shell:latest` (`koon-os-koon-shell-x86_64.iso`).
+- [KDE Edition (Recommended)](https://koon-os.duckdns.org/downloads/koon-os-kde-x86_64.iso): Built on Fedora Kinoite with KDE Plasma 6 (Wayland), Plasma Login Manager, and a first-boot Welcome window. Includes 4 built-in themes: `Kōon Dark` (`#0b0e17` + `#38bdf8`), `Deepin Dark`, `macOS 26 Dark`, and `macOS 26 Light` (MacTahoe Kvantum). Target hardware: 4 GB+ RAM, Vulkan/OpenGL 3.3+ GPU. OCI ref: `ghcr.io/egehansimarikk/koon-os-kde:latest` (`koon-os-kde-x86_64.iso`).
+- [Shell Edition / Kōon Shell (Early Development)](https://koon-os.duckdns.org/downloads/koon-os-koon-shell-x86_64.iso): The `koon-shell` `0.1.12` desktop, written in Rust and Slint, on the Wayfire Wayland compositor with a `greetd` login screen, `kitty` terminal and Nautilus. No KDE or GNOME session. Includes the full `koon-apps` suite (`Hub`, `Performance`, `Capture` with instant replay, `Clipboard`, `Wallpapers`, `Files`, `Disk`). Target hardware: 2 GB+ RAM. OCI ref: `ghcr.io/egehansimarikk/koon-os-shell:latest` (`koon-os-koon-shell-x86_64.iso`).
 - [GNOME Edition (Early Development)](https://koon-os.duckdns.org/downloads/koon-os-gnome-x86_64.iso): Clean Fedora Silverblue GNOME (Wayland) + GDM workflow with 1:1 touchpad gestures, Flatpak readiness, and the pre-wired Kōon NVIDIA/PipeWire/gaming stack. Target hardware: 4 GB+ RAM. OCI ref: `ghcr.io/egehansimarikk/koon-os-gnome:latest` (`koon-os-gnome-x86_64.iso`).
 - [COSMIC Edition (Early Development)](https://koon-os.duckdns.org/downloads/koon-os-cosmic-x86_64.iso): System76's memory-safe Rust-based COSMIC desktop (Wayland, Rust/iced) with per-workspace auto-tiling and `cosmic-greeter` on Kōon Core. Target hardware: 4 GB+ RAM. OCI ref: `ghcr.io/egehansimarikk/koon-os-cosmic:latest` (`koon-os-cosmic-x86_64.iso`).
 
 ## Bundled Software & Tooling
 
-- **Kōon Hub (Rust GUI, EN/TR Native)**: Pre-installed across all 4 editions for zero-terminal maintenance: atomic `bootc` updates, 1-click rollbacks, Secure Boot MOK enrollment (`koonos`), 1-click Steam/Heroic/ProtonUp-Qt installation, Widevine DRM toggle, FUSE-free `.AppImage` and `.tar.*` extraction with menu integration, and background hardware/service error monitoring (`koon-hub --watch-errors`).
-- **koon-apps Suite (Kōon Shell Edition)**: Includes `Hub`, `Performance`, `Audio`, `Capture`, `Clipboard`, and `Wallpapers`.
-- **Kōon Browser (Chromium / CEF)**: Pre-installed across all 4 editions with pre-configured non-root WebHID permissions for QMK / VIA / Vial, Wooting, ATK, and FGG keyboard and mouse web configurators, plus a 1-click Widevine DRM toggle inside Kōon Hub.
+- **Kōon Hub (Rust GUI)**: Pre-installed in all 4 editions. `bootc` updates and rollbacks, Secure Boot MOK enrollment (`koonos`), game launcher setup, `.AppImage` and `.tar.*` installs with menu entries, and hardware/service error alerts (`koon-hub --watch-errors`).
+- **Kōon Store**: Installs and updates Kōon apps and Flathub packages. In all 4 editions.
+- **Kōon DSP**: System-wide parametric and graphic equalizer for PipeWire with AutoEQ headphone correction and a profile per output. In all 4 editions.
+- **Prism (Chromium / CEF, Slint UI)**: The default browser in all 4 editions; it replaced Kōon Browser in v1.2.3.1. WebHID for QMK / VIA / Vial, Wooting, ATK and FGG configurators, and a built-in ad and tracker blocker.
 - **PipeWire Pro Audio**: Configured via `ujust setup-audio` and `ujust koon-audio-eq`; provides a 48 kHz studio default, automatic dynamic sample-rate switching across 44.1–192 kHz, and an instant 256 / 512 sample buffer toggle.
 
 ## Hardware & GPU Support
@@ -50,7 +51,7 @@ Every edition ships as a single, unsplit `x86_64` `.iso` image with the immutabl
 - `ujust koon-secureboot`: Enroll Secure Boot MOK key (password: `koonos`).
 - `ujust koon-kargs`: Apply recommended kernel arguments.
 - `ujust setup-audio`: Configure PipeWire 48 kHz + dynamic 44.1–192 kHz audio (also `ujust koon-audio-eq`).
-- `ujust setup-gaming`: Install Steam, Heroic, MangoHud, and ProtonUp-Qt stack.
+- `ujust setup-gaming`: Install Steam, Heroic, ProtonPlus and Vesktop.
 - `ujust setup-gpu`: Configure NVIDIA open kernel modules (GTX 16 / RTX 20–50).
 - `ujust koon-dev`: Provision Rust, .NET/C#, and Node.js Distrobox development environment.
 

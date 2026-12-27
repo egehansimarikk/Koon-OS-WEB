@@ -6,8 +6,6 @@ export type AppId =
   | 'Koon_Notes'
   | 'Koon-Store';
 
-export type AppAccent = 'indigo' | 'violet' | 'emerald' | 'cyan' | 'sky' | 'amber';
-
 export type PackageFormat =
   | 'rpm'
   | 'deb'
@@ -22,17 +20,12 @@ export type PackageFormat =
 
 export type PackagePlatform = 'linux' | 'windows' | 'macos' | 'other';
 
-export type AppIconType = 'music' | 'disc' | 'sliders' | 'globe' | 'file-text' | 'shopping-bag';
-
 export interface AppCatalogItem {
   id: AppId;
   name: string;
   repoUrl: string;
   releasesUrl: string;
-  accent: AppAccent;
-  icon: AppIconType;
   iconUrl: string;
-  koonNative: boolean;
   techTags: string[];
 }
 
@@ -44,65 +37,50 @@ export const APP_CATALOG: AppCatalogItem[] = [
     name: 'Neiro',
     repoUrl: 'https://github.com/egehansimarikk/Neiro',
     releasesUrl: 'https://github.com/egehansimarikk/Neiro/releases/latest',
-    accent: 'indigo',
-    icon: 'music',
     iconUrl: '/apps/neiro.svg',
-    koonNative: true,
-    techTags: ['Rust', 'PipeWire', 'Material You'],
+    techTags: ['Rust', 'Slint', 'PipeWire'],
   },
   {
     id: 'Nocturne',
     name: 'Nocturne',
     repoUrl: 'https://github.com/egehansimarikk/Nocturne',
     releasesUrl: 'https://github.com/egehansimarikk/Nocturne/releases/latest',
-    accent: 'violet',
-    icon: 'disc',
     iconUrl: '/apps/nocturne.png',
-    koonNative: true,
-    techTags: ['Rust', 'GPUI', 'HiFi', '10-Band EQ'],
+    techTags: ['Rust', 'GPUI', 'PipeWire'],
   },
   {
     id: 'koondsp',
-    name: 'koondsp',
+    name: 'Kōon DSP',
     repoUrl: 'https://github.com/egehansimarikk/koondsp',
     releasesUrl: 'https://github.com/egehansimarikk/koondsp/releases/latest',
-    accent: 'emerald',
-    icon: 'sliders',
     iconUrl: '/apps/koondsp.svg',
-    koonNative: true,
-    techTags: ['Rust', 'Slint', 'PipeWire', 'AutoEQ'],
+    techTags: ['Rust', 'Slint', 'PipeWire'],
   },
   {
     id: 'Prism',
     name: 'Prism',
     repoUrl: 'https://github.com/egehansimarikk/Prism',
     releasesUrl: 'https://github.com/egehansimarikk/Prism/releases/latest',
-    accent: 'cyan',
-    icon: 'globe',
     iconUrl: '/apps/prism.svg',
-    koonNative: true,
-    techTags: ['Rust', 'CEF', 'Slint', '144Hz'],
+    techTags: ['Rust', 'Slint', 'CEF'],
   },
   {
     id: 'Koon_Notes',
     name: 'Kōon Notes',
     repoUrl: 'https://github.com/egehansimarikk/Koon_Notes',
     releasesUrl: 'https://github.com/egehansimarikk/Koon_Notes/releases/latest',
-    accent: 'sky',
-    icon: 'file-text',
     iconUrl: '/apps/koon-notes.svg',
-    koonNative: true,
-    techTags: ['Rust', 'Slint', 'Markdown', 'Material You'],
+    techTags: ['Rust', 'Slint', 'Markdown'],
   },
   {
     id: 'Koon-Store',
     name: 'Kōon Store',
     repoUrl: 'https://github.com/egehansimarikk/Koon-Store',
     releasesUrl: 'https://github.com/egehansimarikk/Koon-Store/releases/latest',
-    accent: 'amber',
-    icon: 'shopping-bag',
     iconUrl: '/apps/koon-store.svg',
-    koonNative: true,
-    techTags: ['Rust', 'Slint', 'Flathub', 'Material You'],
+    techTags: ['Rust', 'Slint', 'Flathub'],
   },
 ];
+
+/** Apps shown on the home page. The full catalog is on /apps. */
+export const FEATURED_APP_IDS: AppId[] = ['Neiro', 'Nocturne', 'Prism', 'koondsp'];

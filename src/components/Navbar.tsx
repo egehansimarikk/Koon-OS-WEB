@@ -1,260 +1,148 @@
-import { useState, type MouseEvent } from 'react';
-import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { RELEASE_CONFIG } from '../config/releases';
 import type { Language, Translations } from '../i18n/translations';
 import { KoonLogo } from './KoonLogo';
-
-export type AppRoute = '/' | '/apps' | '/404';
+import { RouteLink, type AppRoute, type Navigate } from './RouteLink';
 
 interface NavbarProps {
   currentPath: AppRoute;
-  onNavigate: (path: AppRoute, hash?: string) => void;
+  onNavigate: Navigate;
   lang: Language;
   onChangeLang: (lang: Language) => void;
   t: Translations['nav'];
 }
 
-function isPlainLeftClick(event: MouseEvent<HTMLAnchorElement>): boolean {
-  return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0;
-}
+const LANGUAGES: Language[] = ['en', 'tr'];
 
 export function Navbar({ currentPath, onNavigate, lang, onChangeLang, t }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => setMobileOpen(false);
+  const links: Array<{ to: AppRoute; hash?: string; label: string }> = [
+    { to: '/', hash: 'editions', label: t.editions },
+    { to: '/', hash: 'features', label: t.features },
+    { to: '/apps', label: t.apps },
+  ];
 
-  function handleNavClick(
-    event: MouseEvent<HTMLAnchorElement>,
-    path: AppRoute,
-    hash?: string,
-    closeDrawer = false,
-  ) {
-    if (!isPlainLeftClick(event)) return;
-    event.preventDefault();
-    if (closeDrawer) closeMenu();
-    onNavigate(path, hash);
+  function renderLinks(itemClassName: string) {
+    return (
+      <>
+        {links.map((link) => {
+          const active = !link.hash && currentPath === link.to;
+          return (
+            <RouteLink
+              key={link.label}
+              to={link.to}
+              hash={link.hash}
+              onNavigate={onNavigate}
+              onClick={() => setMenuOpen(false)}
+              aria-current={active ? 'page' : undefined}
+              className={`${itemClassName} ${
+                active
+                  ? 'bg-secondary-container text-on-secondary-container'
+                  : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+              }`}
+            >
+              {link.label}
+            </RouteLink>
+          );
+        })}
+        <a
+          href={RELEASE_CONFIG.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${itemClassName} text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface`}
+        >
+          {t.github}
+        </a>
+      </>
+    );
   }
 
-  const isAppsActive = currentPath === '/apps';
-
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#08090D]/80 shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-          <a
-            href="/"
-            onClick={(e) => handleNavClick(e, '/', 'top')}
-            className="group flex shrink-0 items-center gap-2.5 text-white transition-opacity hover:opacity-90"
-          >
-            <KoonLogo size={30} className="transition-transform duration-200 group-hover:scale-105" />
-            <span className="font-display text-lg font-bold tracking-tight whitespace-nowrap">
-              Kōon <span className="text-indigo-400">OS</span>
-            </span>
-          </a>
-          <a
-            href={RELEASE_CONFIG.authorUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-400 transition-colors hover:border-indigo-400/40 hover:text-indigo-200"
-          >
-            by {RELEASE_CONFIG.authorHandle}
-          </a>
-        </div>
+    <header className="sticky top-0 z-40 bg-surface">
+      <div className="container-page flex h-16 items-center gap-2 sm:gap-4">
+        <RouteLink
+          to="/"
+          onNavigate={onNavigate}
+          onClick={() => setMenuOpen(false)}
+          className="mr-auto flex min-h-11 items-center gap-2.5 rounded-full text-lg font-bold tracking-tight whitespace-nowrap"
+        >
+          <KoonLogo size={28} />
+          Kōon OS
+        </RouteLink>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary">
-          <a
-            href="/#features"
-            onClick={(e) => handleNavClick(e, '/', 'features')}
-            className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
-          >
-            {t.features}
-          </a>
-          <a
-            href="/#editions"
-            onClick={(e) => handleNavClick(e, '/', 'editions')}
-            className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
-          >
-            {t.editions}
-          </a>
-          <a
-            href="/apps"
-            onClick={(e) => handleNavClick(e, '/apps')}
-            aria-current={isAppsActive ? 'page' : undefined}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-              isAppsActive
-                ? 'bg-indigo-500/15 text-indigo-200 ring-1 ring-indigo-400/30'
-                : 'text-zinc-400 hover:bg-white/[0.05] hover:text-white'
-            }`}
-          >
-            {t.apps}
-          </a>
-          <a
-            href="/#download"
-            onClick={(e) => handleNavClick(e, '/', 'download')}
-            className="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
-          >
-            {t.download}
-          </a>
-          <a
-            href={RELEASE_CONFIG.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-white"
-          >
-            <span>{t.github}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
-          </a>
+        <nav className="hidden items-center gap-1 md:flex" aria-label={t.primaryLabel}>
+          {renderLinks(
+            'inline-flex min-h-10 items-center rounded-full px-4 text-[15px] font-medium transition-colors duration-140',
+          )}
         </nav>
 
-        {/* Actions */}
-        <div className="hidden items-center gap-3 md:flex">
-          {/* EN / TR Switcher */}
-          <div
-            className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-            role="group"
-            aria-label="Language switcher"
-          >
+        <div
+          role="group"
+          aria-label={t.languageLabel}
+          className="flex rounded-full bg-surface-container p-1"
+        >
+          {LANGUAGES.map((code) => (
             <button
+              key={code}
               type="button"
-              onClick={() => onChangeLang('en')}
-              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/35'
-                  : 'text-zinc-400 hover:text-zinc-200'
+              lang={code}
+              aria-pressed={lang === code}
+              onClick={() => onChangeLang(code)}
+              className={`min-h-9 min-w-10 rounded-full text-[13px] font-semibold transition-colors duration-140 ${
+                lang === code
+                  ? 'bg-secondary-container text-on-secondary-container'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              EN
+              {code.toUpperCase()}
             </button>
-            <button
-              type="button"
-              onClick={() => onChangeLang('tr')}
-              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                lang === 'tr'
-                  ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/35'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              TR
-            </button>
-          </div>
-
-          <a
-            href="/#download"
-            onClick={(e) => handleNavClick(e, '/', 'download')}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-6px_rgba(99,102,241,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_24px_-6px_rgba(56,189,248,0.5)]"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>{t.downloadCta}</span>
-          </a>
+          ))}
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex shrink-0 items-center gap-2 md:hidden">
-          <div
-            className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5"
-            role="group"
-            aria-label="Language switcher"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeLang('en')}
-              className={`min-h-[38px] rounded-full px-2.5 text-xs font-semibold cursor-pointer ${
-                lang === 'en' ? 'bg-indigo-500 text-white' : 'text-zinc-400'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeLang('tr')}
-              className={`min-h-[38px] rounded-full px-2.5 text-xs font-semibold cursor-pointer ${
-                lang === 'tr' ? 'bg-indigo-500 text-white' : 'text-zinc-400'
-              }`}
-            >
-              TR
-            </button>
-          </div>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? t.closeMenu : t.openMenu}
-            aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 cursor-pointer"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        <RouteLink
+          to="/"
+          hash="download"
+          onNavigate={onNavigate}
+          className="btn btn-filled hidden min-h-11 px-5 py-2 md:inline-flex"
+        >
+          {t.download}
+        </RouteLink>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? t.closeMenu : t.openMenu}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          className="flex size-11 items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high md:hidden"
+        >
+          {menuOpen ? (
+            <X className="size-6" aria-hidden="true" />
+          ) : (
+            <Menu className="size-6" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#0D1117]/95 px-4 py-4 backdrop-blur-xl md:hidden">
-          <div className="flex flex-col gap-1.5">
-            <a
-              href="/#features"
-              onClick={(e) => handleNavClick(e, '/', 'features', true)}
-              className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
-            >
-              {t.features}
-            </a>
-            <a
-              href="/#editions"
-              onClick={(e) => handleNavClick(e, '/', 'editions', true)}
-              className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
-            >
-              {t.editions}
-            </a>
-            <a
-              href="/apps"
-              onClick={(e) => handleNavClick(e, '/apps', undefined, true)}
-              aria-current={isAppsActive ? 'page' : undefined}
-              className={`flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium ${
-                isAppsActive
-                  ? 'bg-indigo-500/15 text-indigo-200 ring-1 ring-indigo-400/30'
-                  : 'text-zinc-300 hover:bg-white/5 hover:text-white'
-              }`}
-            >
-              {t.apps}
-            </a>
-            <a
-              href="/#download"
-              onClick={(e) => handleNavClick(e, '/', 'download', true)}
-              className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
-            >
-              {t.download}
-            </a>
-            <a
-              href={RELEASE_CONFIG.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className="flex min-h-[44px] items-center justify-between rounded-lg px-3 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
-            >
-              <span>{t.github}</span>
-              <ArrowUpRight className="h-4 w-4 text-zinc-500" />
-            </a>
-            <a
-              href={RELEASE_CONFIG.authorUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className="flex min-h-[44px] items-center justify-between rounded-lg px-3 font-mono text-xs text-zinc-400 hover:bg-white/5 hover:text-indigo-200"
-            >
-              <span>by {RELEASE_CONFIG.authorHandle}</span>
-              <ArrowUpRight className="h-4 w-4 text-zinc-500" />
-            </a>
-            <a
-              href="/#download"
-              onClick={(e) => handleNavClick(e, '/', 'download', true)}
-              className="mt-2 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-4 text-sm font-semibold text-white"
-            >
-              <Download className="h-4 w-4" />
-              <span>{t.downloadCta}</span>
-            </a>
-          </div>
-        </div>
+      {menuOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label={t.primaryLabel}
+          className="animate-swap absolute inset-x-0 top-full flex flex-col gap-1 rounded-b-card bg-surface-container p-4 md:hidden"
+        >
+          {renderLinks('flex min-h-12 items-center rounded-full px-5 font-medium')}
+          <RouteLink
+            to="/"
+            hash="download"
+            onNavigate={onNavigate}
+            onClick={() => setMenuOpen(false)}
+            className="btn btn-filled mt-2"
+          >
+            {t.download}
+          </RouteLink>
+        </nav>
       )}
     </header>
   );

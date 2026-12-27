@@ -1,12 +1,18 @@
 export type EditionId = 'kde' | 'koon-shell' | 'gnome' | 'cosmic';
 
-export type EditionAccent = 'indigo' | 'cyan' | 'emerald' | 'violet';
+export type ScreenshotId =
+  | 'shell-desktop'
+  | 'shell-settings'
+  | 'shell-audio'
+  | 'shell-store'
+  | 'kde-dark'
+  | 'kde-deepin'
+  | 'kde-macos-dark'
+  | 'kde-macos-light';
 
-export type KdeThemeId = 'koon-dark' | 'deepin-dark' | 'macos-dark' | 'macos-light';
-
-export interface KdeThemeOption {
-  id: KdeThemeId;
-  screenshotPath: string;
+export interface Screenshot {
+  id: ScreenshotId;
+  src: string;
 }
 
 export interface EditionDownload {
@@ -17,18 +23,14 @@ export interface EditionDownload {
   sha256: string | null;
   arch: 'x86_64';
   recommended?: boolean;
-  accent: EditionAccent;
   imageRef: string;
 }
 
-const KERNEL_SERIES = '7.3';
-
 export const RELEASE_CONFIG = {
-  version: 'v1.2.2.9',
+  version: 'v1.2.3.1',
   fedoraBase: 'Fedora 45 bootc',
-  kernelSeries: KERNEL_SERIES,
-  kernel: `${KERNEL_SERIES}+`,
-  kernelRelease: '7.3.8-300.koon.fc45.x86_64',
+  kernelVersion: '7.3.9',
+  koonShellVersion: '0.1.12',
   githubOwner: 'egehansimarikk',
   githubRepo: 'koon-os',
   authorHandle: 'egehansimarikk',
@@ -43,15 +45,27 @@ export const RELEASE_CONFIG = {
   kreosusUrl: 'https://kreosus.com/egehansimarikk',
 } as const;
 
-export const KDE_THEMES: KdeThemeOption[] = [
-  { id: 'koon-dark', screenshotPath: 'screenshots/koon-os-dark.png' },
-  { id: 'deepin-dark', screenshotPath: 'screenshots/koon-os-deepin.png' },
-  { id: 'macos-dark', screenshotPath: 'screenshots/koon-os-macos26dark.png' },
-  { id: 'macos-light', screenshotPath: 'screenshots/koon-os-macoslight.png' },
-];
+export const HERO_SCREENSHOT: Screenshot = {
+  id: 'shell-desktop',
+  src: '/screenshots/koon-shell-desktop.webp',
+};
 
-export const EDITION_SCREENSHOTS: Partial<Record<EditionId, string>> = {
-  'koon-shell': 'screenshots/koon-shell.png',
+/** Screenshots per edition, all 1920x1080. An edition without any shows text only. */
+export const EDITION_SCREENSHOTS: Record<EditionId, Screenshot[]> = {
+  kde: [
+    { id: 'kde-dark', src: '/screenshots/koon-os-dark.png' },
+    { id: 'kde-deepin', src: '/screenshots/koon-os-deepin.png' },
+    { id: 'kde-macos-dark', src: '/screenshots/koon-os-macos26dark.png' },
+    { id: 'kde-macos-light', src: '/screenshots/koon-os-macoslight.png' },
+  ],
+  'koon-shell': [
+    HERO_SCREENSHOT,
+    { id: 'shell-settings', src: '/screenshots/koon-shell-settings.webp' },
+    { id: 'shell-audio', src: '/screenshots/koon-shell-audio.webp' },
+    { id: 'shell-store', src: '/screenshots/koon-shell-store.webp' },
+  ],
+  gnome: [],
+  cosmic: [],
 };
 
 /**
@@ -68,7 +82,6 @@ export const EDITION_DOWNLOADS: EditionDownload[] = [
     sha256: null,
     arch: 'x86_64',
     recommended: true,
-    accent: 'indigo',
     imageRef: 'ghcr.io/egehansimarikk/koon-os-kde:latest',
   },
   {
@@ -78,7 +91,6 @@ export const EDITION_DOWNLOADS: EditionDownload[] = [
     size: null,
     sha256: null,
     arch: 'x86_64',
-    accent: 'cyan',
     imageRef: 'ghcr.io/egehansimarikk/koon-os-shell:latest',
   },
   {
@@ -88,7 +100,6 @@ export const EDITION_DOWNLOADS: EditionDownload[] = [
     size: null,
     sha256: null,
     arch: 'x86_64',
-    accent: 'emerald',
     imageRef: 'ghcr.io/egehansimarikk/koon-os-gnome:latest',
   },
   {
@@ -98,7 +109,6 @@ export const EDITION_DOWNLOADS: EditionDownload[] = [
     size: null,
     sha256: null,
     arch: 'x86_64',
-    accent: 'violet',
     imageRef: 'ghcr.io/egehansimarikk/koon-os-cosmic:latest',
   },
 ];

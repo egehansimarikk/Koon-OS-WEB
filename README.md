@@ -12,8 +12,9 @@ Official landing page and direct ISO download portal for **Kōon OS** — an imm
 - **Dynamic Release & ISO Metadata Sync:**
   - `useLatestRelease` queries the GitHub Releases API (`https://api.github.com/repos/egehansimarikk/koon-os/releases/latest`) with session caching and falls back to `RELEASE_CONFIG.version` in `src/config/releases.ts` or the server manifest.
   - `useIsoMetadata` fetches `https://koon-os.duckdns.org/downloads/manifest.json` and runs HTTP `HEAD` requests against each edition's `.iso` URL to display live availability, file sizes, and SHA-256 checksums.
-- **Desktop Edition Showcase & Lightbox:** Interactive previews for all four Wayland editions (`KDE`, `Kōon Shell`, `GNOME`, and `COSMIC`), including four KDE theme previews (`Kōon Dark`, `Deepin Dark`, `macOS 26 Dark`, `macOS 26 Light`) and full-screen inspection via `ScreenshotLightbox`.
-- **Architecture & Download Portal:** Highlights Kōon Hub, optional `ujust` recipes, GPU support, Kōon Browser (WebHID), PipeWire audio configuration, and a 3-step ISO installation guide (SHA-256 verification, Fedora Media Writer, Rufus DD Image mode, and `dd`).
+- **Edition Showcase & Lightbox:** Screenshots per edition, listed in `EDITION_SCREENSHOTS` (`src/config/releases.ts`): four of Kōon Shell and four KDE themes. GNOME and COSMIC show text until screenshots are added there.
+- **Feature Overview & Downloads:** What differs from stock Fedora, one ISO per edition with size and SHA-256, and a 3-step install guide (checksum, Fedora Media Writer / Rufus DD Image mode / `dd`, first boot).
+- **Design Tokens:** A fixed Material You 3 dark palette in the `@theme` block of `src/index.css`. The redirect page in `egehansimarikk.github.io` repeats the same values.
 - **AI Crawler Metadata (`/llms.txt`):** Served from `public/llms.txt` and copied directly to `dist/llms.txt` during production builds.
 
 ## Tech Stack
@@ -35,7 +36,7 @@ Official landing page and direct ISO download portal for **Kōon OS** — an imm
 │   ├── logo.png
 │   └── screenshots/        # Desktop edition screenshots
 ├── src/
-│   ├── components/         # Navbar, Hero, EditionsShowcase, BentoFeatures, DownloadSection, Footer, etc.
+│   ├── components/         # Navbar, Hero, EditionsShowcase, Features, DownloadSection, Footer, etc.
 │   ├── config/releases.ts  # Release defaults, edition metadata, and download URLs
 │   ├── hooks/              # useLatestRelease.ts, useIsoMetadata.ts
 │   ├── i18n/translations.ts# EN / TR copy dictionary
